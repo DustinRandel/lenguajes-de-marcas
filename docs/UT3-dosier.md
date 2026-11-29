@@ -1,5 +1,5 @@
 ---
-title: "Hojas de estilo CSS"
+title: "Layout responsive"
 subtitulo: "UT3. Dosier de apuntes"
 modulo: "0373. Lenguajes de marcas y sistemas de gestión de información"
 curso: "2026-2027"
@@ -8,15 +8,15 @@ centro: "Sant Josep Obrer"
 ut: "UT3"
 ---
 
-<!-- Notas del profesor: sesiones de 17/11 a 17/12. Acompañan las diapositivas «UT3. Presentación: Hojas de estilo CSS» y los ejercicios «UT3. Ejercicio: Selectores» y «UT3. Ejercicio: Modelo de caja». -->
-
 # Cómo usar este dosier {.nobreak}
 
-HTML dice **qué** es cada cosa de una página: un título, un párrafo, un enlace. CSS dice **cómo se ve**: el color, el tamaño de letra, el espacio alrededor, dónde se coloca. Esta unidad te enseña a controlar el aspecto de cualquier página que hayas escrito en la UT2.
+Esta unidad entra cuando ya sabes escribir HTML y CSS. El problema nuevo no es pintar una caja: es que esa caja se vea bien en el móvil, en la tablet y en el portátil **con el mismo HTML**.
 
-Es un dosier para leer con el editor abierto y una página HTML cualquiera a mano. Copia cada ejemplo, cámbialo y mira qué pasa en el navegador. Para ver cómo se ha calculado el estilo de un elemento, pulsa F12 en el navegador y abre la pestaña «Elementos»: lo usarás en casi todos los bloques.
+Copia los ejemplos, cambia el ancho de la ventana y mira F12. Flexbox y Grid se entienden mucho mejor viendo cómo se mueven las cajas que leyendo la lista de propiedades.
 
-A lo largo del texto encontrarás estas cajas:
+<!-- Notas del profesor: siguiente unidad tras CSS (cronograma: 17/12). Acompañan las diapositivas «UT3. Presentación: Layout responsive» y los ejercicios de Flexbox, Grid y Media queries. -->
+
+A lo largo del texto encontrarás las mismas cajas de siempre:
 
 !!! definicion "Definición"
     Un término que tienes que saber explicar con tus propias palabras.
@@ -28,550 +28,336 @@ A lo largo del texto encontrarás estas cajas:
     Un error típico o una confusión frecuente.
 
 !!! predice "Predice"
-    Una pregunta para pensar antes de seguir leyendo. Escribe tu respuesta y luego compruébala.
+    Antes de probarlo en el navegador, apunta lo que crees que va a pasar.
 
 !!! comprueba "Comprueba"
-    Preguntas o pruebas cortas al final de cada bloque. Si no sabes contestarlas sin mirar, vuelve a leer el bloque.
+    Preguntas cortas al final de cada bloque.
 
 ## Qué vas a aprender
 
 Al terminar esta unidad deberías ser capaz de:
 
-- **Explicar** para qué sirve CSS y por qué se separa del HTML.
-- **Escribir** una regla CSS y enlazar una hoja de estilos externa.
-- **Elegir** el selector más preciso para cada elemento.
-- **Predecir** qué estilo gana cuando dos reglas chocan.
-- **Dar formato** a texto, colores, fondos y enlaces.
-- **Calcular** el tamaño real de una caja con margen, borde y relleno.
-- **Controlar** cómo se muestra o se oculta un elemento con `display`, `visibility` y `overflow`.
+- **Explicar** qué es un layout responsive y por qué no se hace una página distinta por dispositivo.
+- **Colocar** elementos en una dimensión con Flexbox (menú, fila de tarjetas, pie).
+- **Repartir** el espacio sobrante con `flex-grow`, `flex-shrink` y `flex-basis`.
+- **Maquetar** en dos dimensiones con Grid (cabecera, columnas, áreas con nombre).
+- **Cambiar** el layout según el ancho con media queries, sin tocar el HTML.
 
 ## Índice
 
-| Bloque | Contenido |
+| | Bloque |
 |---|---|
-| [1](#bloque-1-que-es-css-y-como-se-escribe) | Qué es CSS y cómo se escribe |
-| [2](#bloque-2-selectores) | Selectores |
-| [3](#bloque-3-herencia-cascada-y-especificidad) | Herencia, cascada y especificidad |
-| [4](#bloque-4-valores-colores-y-unidades) | Valores: colores y unidades |
-| [5](#bloque-5-texto-fondos-y-enlaces) | Texto, fondos y enlaces |
-| [6](#bloque-6-el-modelo-de-caja) | El modelo de caja |
-| [7](#bloque-7-mostrar-ocultar-y-desbordar) | Mostrar, ocultar y desbordar |
-| Anexos | Glosario, mapa resumen y autoevaluación |
+| [1](#bloque-1-que-es-un-layout-responsive) | Qué es un layout responsive |
+| [2](#bloque-2-flexbox-el-contenedor) | Flexbox: el contenedor |
+| [3](#bloque-3-flexbox-los-items) | Flexbox: los ítems |
+| [4](#bloque-4-css-grid) | CSS Grid |
+| [5](#bloque-5-media-queries) | Media queries |
+| A | Glosario |
+| B | Mapa |
+| C | Autoevaluación |
 
-# Bloque 1. Qué es CSS y cómo se escribe
+# Bloque 1. Qué es un layout responsive
 
-## 1.1 Contenido y presentación
+## 1.1 El layout es cómo se colocan las cajas
 
-HTML y CSS se complementan. El HTML guarda el contenido y su estructura; el CSS guarda el aspecto. Si los separas, la misma página puede verse de formas distintas (en un móvil, en pantalla grande o impresa) sin tocar el contenido.
+En la UT2 cada elemento era una caja (contenido, relleno, borde, margen) y `display` decía si ocupaba todo el renglón o se ponía en línea. Eso no basta cuando hay que alinear un menú, centrar un logo y poner tres tarjetas en fila.
 
-!!! definicion "CSS"
-    CSS (Cascading Style Sheets, hojas de estilo en cascada) es el lenguaje que controla el aspecto visual de un documento HTML. Se escribe como una lista de reglas que dicen a qué elementos se aplica cada estilo.
+!!! definicion "Layout"
+    Manera de colocar y organizar las cajas de una página. No es una propiedad suelta: es el conjunto de reglas (display, flex, grid, floats antiguos) que decide quién va al lado de quién y cómo se reparte el hueco.
 
-CSS ha ido creciendo por versiones: CSS1 fue la primera oficial, CSS2 y CSS2.1 corrigieron errores y añadieron funciones, y CSS3 se divide en módulos que evolucionan por separado. Hoy se habla simplemente de «CSS» y el W3C mantiene cada módulo.
+Durante años se maquetaba con tablas (`<table>` para todo) y después con `float`. Las dos cosas eran un apaño. Hoy el trabajo serio se hace con **Flexbox** (una dimensión: una fila o una columna) y **Grid** (dos dimensiones: filas y columnas a la vez).
 
-## 1.2 Tres sitios donde escribir CSS
+## 1.2 Una sola página, muchos anchos
 
-Hay tres formas de aplicar estilos a un HTML.
+El móvil, la tablet y el portátil no tienen el mismo ancho. Si escribes un HTML distinto para cada uno, cada cambio se multiplica por tres y se te olvida uno.
 
-<figure><img src="imagenes/UT3-tres-formas.png" alt="Tres sitios donde escribir CSS: en el elemento, en el documento y en un archivo externo"></figure>
+!!! definicion "Diseño responsive"
+    Un mismo HTML (y, en lo posible, un mismo CSS) que se reorganiza según el ancho disponible: el menú pasa de horizontal a vertical, las tres columnas se apilan, el texto baja de tamaño. El contenido no se recorta ni obliga a hacer scroll horizontal.
 
-**En el propio elemento**, con el atributo `style`:
-
-```html
-<p style="color: blue;">Texto azul</p>
-```
-
-**En el documento**, dentro de `<style>` en la cabecera:
-
-```html
-<head>
-  <style>
-    p { color: blue; }
-  </style>
-</head>
-```
-
-**En un archivo externo**, enlazado con `<link>`:
-
-```html
-<head>
-  <link rel="stylesheet" href="estilos.css">
-</head>
-```
-
-```css
-/* estilos.css */
-p { color: blue; }
-```
-
-| Forma | Dónde se escribe | Cuándo usarla |
-|---|---|---|
-| En el elemento | Atributo `style` | Casi nunca: hay que repetirlo etiqueta a etiqueta |
-| En el documento | Etiqueta `<style>` | Pruebas rápidas o una sola página |
-| Archivo externo | Archivo `.css` con `<link>` | Siempre en proyectos reales: un archivo estiliza todas las páginas |
+No se trata de «hacer la web más pequeña». Se trata de **reordenar**. El mismo `nav` puede ser una fila en el portátil y una columna en el móvil.
 
 !!! ojo "Ojo"
-    Si el `<link>` no carga estilo alguno, casi siempre es la ruta de `href`. Revisa lo que aprendiste de rutas relativas en la UT2 y mira en F12 > Red si el archivo da error 404.
-
-## 1.3 Anatomía de una regla
-
-!!! definicion "Regla CSS"
-    Una regla CSS tiene un **selector**, que indica a qué elementos se aplica, y un bloque entre llaves con una o varias **declaraciones**. Cada declaración es un par `propiedad: valor;`.
-
-<figure><img src="imagenes/UT3-anatomia-regla.png" alt="Una regla CSS: selector, llaves y declaraciones propiedad valor"></figure>
-
-```css
-selector {
-  propiedad: valor;
-  propiedad: valor;
-}
-```
-
-```css
-h1 {
-  color: navy;
-  font-size: 32px;
-}
-```
-
-Los comentarios van entre `/*` y `*/` y pueden ocupar varias líneas. Úsalos para separar secciones del archivo.
+    `width: 1200px` en el contenedor principal rompe el responsive: en un móvil de 360 px aparece una barra horizontal. Empieza por `max-width` y anchos en `%` o `fr`.
 
 !!! comprueba "Comprueba"
-    1. Crea `estilos.css` con una regla que ponga todos los `<h1>` de color rojo y enlázalo desde un HTML. ¿Cambia el color?
-    2. Quita el punto y coma de la primera declaración de una regla con dos. ¿Qué pasa con la segunda?
-    3. ¿Qué ventaja tiene el archivo externo frente a `style` en cada etiqueta?
+    1. ¿Qué problema hay en hacer tres HTML, uno por dispositivo?
+    2. ¿Flexbox resuelve una dimensión o dos?
+    3. Si una caja tiene `width: 1200px`, ¿qué pasa en un móvil de 360 px?
 
-# Bloque 2. Selectores
+# Bloque 2. Flexbox: el contenedor
 
-El selector decide a qué elementos afecta una regla. Elegir bien el selector es la mitad de saber CSS.
+## 2.1 El padre es flex, los hijos son ítems
 
-## 2.1 Los tres básicos
-
-| Selector | Se escribe | Elige |
-|---|---|---|
-| Etiqueta | `p` | Todos los elementos de esa etiqueta |
-| Clase | `.destacado` | Todos los elementos con `class="destacado"` |
-| Identificador | `#principal` | El elemento con `id="principal"` |
-
-```html
-<p>Un párrafo normal.</p>
-<p class="destacado">Un párrafo destacado.</p>
-<p id="principal">El párrafo principal.</p>
-```
+Flexbox no es una propiedad: es un **sistema**. Se activa en el padre.
 
 ```css
-p { color: gray; }
-.destacado { background-color: yellow; }
-#principal { font-size: 20px; }
+nav {
+  display: flex;
+}
 ```
 
-!!! definicion "Clase e identificador"
-    Una **clase** se puede repetir en tantos elementos como quieras, y un elemento puede llevar varias (`class="a b"`). Un **identificador** es único: solo puede haber un elemento con cada `id` en el documento.
+A partir de ahí, los hijos directos de `nav` pasan a ser **ítems flex**. Las propiedades del padre colocan a todos; las de cada hijo retocan a uno.
 
-El selector universal `*` elige todos los elementos de la página.
+!!! definicion "Contenedor flex"
+    Elemento con `display: flex` (o `inline-flex`). Define el eje principal y cómo se reparte el espacio. Sus hijos directos son los ítems.
 
-## 2.2 Combinar selectores
+## 2.2 Eje principal y eje cruzado
 
-Los selectores se pueden combinar para ser más precisos.
+Por defecto el eje principal va de izquierda a derecha (`flex-direction: row`). El eje cruzado es el perpendicular (arriba-abajo). Si pones `flex-direction: column`, se intercambian.
 
-| Selector | Ejemplo | Elige |
-|---|---|---|
-| Agrupación | `h1, h2` | Los elementos de cualquiera de los dos |
-| Descendiente | `ul li` | Los `li` que están dentro de un `ul`, a cualquier profundidad |
-| Hijo directo | `p > a` | Los `a` que son hijos inmediatos de un `p`, no los nietos |
-| Hermano adyacente | `h2 + p` | El `p` que va justo después de un `h2` |
-| Hermanos generales | `h2 ~ p` | Todos los `p` que van después de un `h2` en el mismo nivel |
-| Clase y etiqueta | `p.premio` | Los `p` que además llevan la clase `premio` |
-
-```css
-.videojuego .genero { color: green; }   /* .genero dentro de .videojuego */
-article h3 { color: purple; }           /* h3 dentro de article */
-```
-
-!!! ojo "Ojo"
-    `.a .b` (con espacio) elige un `.b` dentro de un `.a`. `.a.b` (sin espacio) elige un elemento que tiene las dos clases a la vez. Un espacio cambia todo.
-
-## 2.3 Selectores de atributo
-
-Eligen elementos por un atributo de su etiqueta.
-
-| Selector | Elige |
+| Propiedad | Qué decide |
 |---|---|
-| `input[type="email"]` | Los `input` cuyo `type` es exactamente `email` |
-| `a[href*="google"]` | Los enlaces cuyo `href` contiene «google» |
-| `a[href^="https"]` | Los enlaces cuyo `href` empieza por «https» |
-| `a[href$=".pdf"]` | Los enlaces cuyo `href` acaba en «.pdf» |
-
-## 2.4 Pseudoclases y pseudoelementos
-
-Una **pseudoclase** elige un elemento según su estado o posición, sin necesitar una clase. Se escribe con un dos puntos.
-
-| Pseudoclase | Elige |
-|---|---|
-| `:first-child` | El primer hijo de su padre |
-| `:last-child` | El último hijo |
-| `:nth-child(3)` | El tercer hijo |
-| `:nth-child(odd)` / `:nth-child(even)` | Los hijos impares o pares |
-| `:hover` | Un elemento con el ratón encima |
-
-Un **pseudoelemento** elige una parte de un elemento o crea contenido nuevo. Se escribe con dos puntos dobles.
+| `flex-direction` | Dirección del eje principal: `row`, `row-reverse`, `column`, `column-reverse` |
+| `flex-wrap` | Si los ítems pueden saltar de línea: `nowrap` (por defecto) o `wrap` |
+| `justify-content` | Reparto en el eje principal: `flex-start`, `center`, `space-between`, `space-around`, `space-evenly` |
+| `align-items` | Alineación en el eje cruzado: `stretch` (por defecto), `flex-start`, `center`, `flex-end`, `baseline` |
+| `align-content` | Alineación de las **líneas** cuando hay wrap. No mueve ítems sueltos |
+| `gap` | Hueco entre ítems, sin tocar los bordes del padre |
 
 ```css
-p::first-letter { font-size: 200%; color: orange; }
-a::after { content: " ↗"; }
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
 ```
 
-`::before` y `::after` insertan contenido antes o después del elemento y necesitan la propiedad `content`.
+Ese `nav` pone el logo a un lado, los enlaces al otro, centrados en vertical, con un rem de aire entre ellos.
 
 !!! predice "Predice"
-    Tienes una lista de cinco `<li>` y esta regla: `li:nth-child(odd) { color: red; }`. ¿Qué elementos se ven en rojo? Pruébalo y comprueba si acertaste.
+    Un `nav` con `display: flex` y cinco enlaces. Sin `flex-wrap`. La ventana mide 320 px y los enlaces no caben. ¿Se apilan en dos líneas o se aplastan?
+
+!!! ojo "Ojo"
+    `align-content` no hace nada si los ítems caben en una sola línea. Si crees que «no va», mira antes si hay `flex-wrap: wrap` y de verdad hay varias filas.
 
 !!! comprueba "Comprueba"
-    1. Escribe el selector más preciso para los `<h3>` que están dentro de un `<article>`.
-    2. ¿Qué diferencia hay entre `p a` y `p > a`?
-    3. Escribe un selector que elija los enlaces que acaban en `.pdf`.
+    1. ¿Qué propiedad activa Flexbox?
+    2. ¿`justify-content` mueve en el eje principal o en el cruzado?
+    3. ¿Qué valor de `flex-wrap` hace falta para que `align-content` tenga efecto?
 
-# Bloque 3. Herencia, cascada y especificidad
+# Bloque 3. Flexbox: los ítems
 
-## 3.1 Herencia
+## 3.1 Tres números que se recuerdan juntos
 
-Muchas propiedades se transmiten de un elemento a sus hijos. Si pones `color: blue` a un `<div>`, los párrafos que tiene dentro también se ven azules, salvo que alguno tenga un estilo propio.
+Cada ítem puede decir cuánto crece, cuánto encoge y de qué tamaño parte.
 
-Se heredan casi siempre las propiedades de texto (`color`, `font-family`, `font-size`, `line-height`). No se heredan las de caja (`margin`, `padding`, `border`, `background`).
+```css
+.item {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+}
+```
 
-!!! ejemplo "Ejemplo"
-    ```html
-    <div class="padre">
-      <p>Texto 1</p>
-      <p class="especial">Texto 2</p>
-    </div>
-    ```
-    ```css
-    .padre { color: blue; }
-    .especial { color: red; }
-    ```
-    «Texto 1» hereda el azul del padre. «Texto 2» tiene una regla propia y se ve rojo.
+Se abrevia `flex: 1 1 0` (o, más corto, `flex: 1`).
 
-## 3.2 Cuando dos reglas chocan
-
-Cuando varias reglas afectan al mismo elemento y a la misma propiedad, el navegador decide cuál gana con tres criterios, por este orden:
-
-1. **Importancia.** Una declaración con `!important` gana a las demás. Evítalo: se queda como parche y complica todo lo demás.
-2. **Especificidad.** Gana el selector más específico.
-3. **Orden.** Si la especificidad es la misma, gana la regla que está escrita más abajo.
-
-## 3.3 Calcular la especificidad
-
-Imagina tres contadores, de mayor a menor peso: `(id, clase, etiqueta)`.
-
-<figure><img src="imagenes/UT3-especificidad.png" alt="Peso de los selectores: etiqueta, clase, identificador y atributo style"></figure>
-
-| Selector | Contador | Peso |
+| Propiedad | Por defecto | Qué hace |
 |---|---|---|
-| `p` | (0, 0, 1) | Bajo |
-| `.mensaje p` | (0, 1, 1) | Medio |
-| `.mensaje .importante` | (0, 2, 0) | Mayor |
-| `#importante` | (1, 0, 0) | El mayor de los tres |
-| `style="…"` en el elemento | Por encima de todos | |
-| `*` | (0, 0, 0) | El menor |
-
-Se comparan de izquierda a derecha: un solo `id` pesa más que cualquier cantidad de clases.
+| `flex-grow` | 0 | Cuánto **crece** para comerse el hueco sobrante. 0 = no crece |
+| `flex-shrink` | 1 | Cuánto **encoge** si no caben. 0 = no encoge |
+| `flex-basis` | auto | Tamaño de partida, antes de crecer o encoger |
+| `order` | 0 | Orden visual, sin cambiar el HTML. Cuidado con la accesibilidad |
+| `align-self` | auto | Anula el `align-items` del padre solo para este ítem |
 
 !!! ejemplo "Ejemplo"
-    ```css
-    p { color: black; }
-    .mensaje p { color: blue; }
-    .mensaje .importante { color: red; }
-    #importante { color: orange; }
-    ```
-    ```html
-    <div class="mensaje">
-      <p class="importante" id="importante">Hola</p>
-    </div>
-    ```
-    El párrafo cumple las cuatro reglas. Gana `#importante`, con (1, 0, 0), así que el texto se ve naranja.
+    Tres columnas con `flex: 1` se reparten el ancho a partes iguales. Si a la del medio le pones `flex-grow: 2`, se lleva el doble de hueco sobrante que las otras.
+
+## 3.2 Un cálculo que sale en clase
+
+Contenedor de 400 px. Tres ítems con `flex-basis: 0` y `flex-grow: 1, 2, 1`. El sobrante es todo el ancho (porque el basis es 0):
+
+- ítem 1: 1/4 → 100 px
+- ítem 2: 2/4 → 200 px
+- ítem 3: 1/4 → 100 px
+
+Si el basis no es 0, primero se reserva ese tamaño y **después** se reparte lo que quede.
+
+!!! ojo "Ojo"
+    `order` cambia el orden en pantalla, no en el HTML. El lector de pantalla y el tabulador siguen el HTML. No lo uses para «arreglar» un menú: reordena el marcado.
+
+!!! comprueba "Comprueba"
+    1. ¿Qué significa `flex: 1`?
+    2. Si `flex-grow` vale 0 en todos, ¿quién se come el hueco sobrante?
+    3. ¿`align-self: center` en un ítem cambia a sus hermanos?
+
+# Bloque 4. CSS Grid
+
+## 4.1 Filas y columnas a la vez
+
+Flexbox coloca en **una** dirección. Grid dibuja una cuadrícula: filas y columnas, y cada hijo ocupa una o varias celdas.
+
+```css
+.tablero {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+```
+
+Tres columnas del mismo ancho. `fr` es una fracción del espacio libre: `1fr 2fr` es un tercio y dos tercios.
+
+!!! definicion "CSS Grid"
+    Sistema de layout en dos dimensiones. El padre (`display: grid`) define pistas (filas y columnas). Cada hijo se coloca en celdas, con línea de inicio y de fin, o con un nombre de área.
+
+## 4.2 Líneas y áreas
+
+Las líneas se numeran desde 1. Un ítem puede decir «de la línea 1 a la 3»:
+
+```css
+.destacado {
+  grid-column: 1 / 3;
+  grid-row: 1 / 2;
+}
+```
+
+Con nombres se lee mejor:
+
+```css
+.pagina {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  grid-template-areas:
+    "cabecera cabecera"
+    "principal lateral"
+    "pie pie";
+}
+header { grid-area: cabecera; }
+main   { grid-area: principal; }
+aside  { grid-area: lateral; }
+footer { grid-area: pie; }
+```
+
+| Propiedad | Dónde | Para qué |
+|---|---|---|
+| `grid-template-columns` | padre | Ancho de cada columna (`200px`, `1fr`, `repeat(3, 1fr)`) |
+| `grid-template-rows` | padre | Alto de cada fila |
+| `grid-template-areas` | padre | Mapa con nombres |
+| `gap` | padre | Hueco entre pistas |
+| `grid-column` / `grid-row` | hijo | De qué línea a qué línea |
+| `grid-area` | hijo | Nombre del área que ocupa |
 
 !!! predice "Predice"
-    Dos reglas con el mismo selector `p`, una con `color: red;` y otra con `color: blue;`, escritas en ese orden. ¿De qué color se verá el párrafo? ¿Y si cambias el orden?
+    `grid-template-columns: 100px 1fr 1fr` en un contenedor de 500 px. ¿Cuánto mide cada columna?
 
 !!! ojo "Ojo"
-    Si tu estilo «no funciona», no subas la especificidad a ciegas. Abre F12, mira el elemento y fíjate qué reglas aparecen tachadas: te dice quién le está ganando.
+    Grid no sustituye a Flexbox. Una página suele ser Grid por fuera (cabecera, columnas, pie) y Flexbox por dentro (el menú, las tarjetas de una fila).
 
 !!! comprueba "Comprueba"
-    1. Calcula el contador de `ul li.activo` y de `#menu a`. ¿Cuál gana?
-    2. Un `<li>` dentro de un `div` con `color: purple`, ¿de qué color se ve si el `li` no tiene regla propia? ¿Por qué?
-    3. ¿Por qué no conviene usar `!important` en todas partes?
+    1. ¿Qué unidad usas para «el resto del hueco» en Grid?
+    2. ¿`grid-template-areas` va en el padre o en el hijo?
+    3. ¿Cuándo elegirías Flexbox en vez de Grid?
 
-# Bloque 4. Valores: colores y unidades
+# Bloque 5. Media queries
 
-## 4.1 Colores
+## 5.1 El CSS pregunta el ancho
 
-CSS acepta varias formas de escribir un color.
-
-| Formato | Ejemplo | Notas |
-|---|---|---|
-| Nombre | `red`, `teal` | Unos 140 nombres definidos |
-| Hexadecimal | `#FF0000` | Pares RR, GG, BB |
-| RGB | `rgb(255, 0, 0)` | Rojo, verde y azul de 0 a 255 |
-| RGBA | `rgba(255, 0, 0, 0.5)` | Añade transparencia de 0 a 1 |
-| HSL | `hsl(0, 100%, 50%)` | Matiz, saturación y luminosidad |
-
-Para una web real conviene definir la paleta una sola vez con variables CSS y reutilizarla:
-
-```css
-:root {
-  --color-principal: #0f766e;
-}
-h1 { color: var(--color-principal); }
-```
-
-## 4.2 Unidades absolutas y relativas
-
-Las **absolutas** tienen un tamaño fijo: `px` (píxeles, la más usada), `cm`, `mm`, `in`, `pt`, `pc`. Las **relativas** dependen de otra medida:
-
-| Unidad | Relativa a | Ejemplo |
-|---|---|---|
-| `%` | El elemento padre | `width: 50%` |
-| `em` | El tamaño de letra del elemento padre | `font-size: 2em` |
-| `rem` | El tamaño de letra de la raíz `html` (16 px por defecto) | `font-size: 1.5rem` |
-| `vw` | 1 % del ancho de la ventana | `width: 90vw` |
-| `vh` | 1 % del alto de la ventana | `height: 20vh` |
-
-!!! ejemplo "Ejemplo"
-    Un `<div>` con `font-size: 12px` contiene tres párrafos:
-
-    | Párrafo | Valor | Tamaño final | Cálculo |
-    |---|---|---|---|
-    | A | `2em` | 24 px | 2 × 12 |
-    | B | `1rem` | 16 px | Raíz (16 px) |
-    | C | `150%` | 18 px | 1,5 × 12 |
-
-!!! ojo "Ojo"
-    El `em` se acumula: si anidas elementos con `1.2em`, cada nivel multiplica el anterior y la letra crece sin que lo esperes. `rem` no tiene ese problema porque siempre mira a la raíz. En la práctica se usan sobre todo `px`, `rem` y `%`.
-
-!!! comprueba "Comprueba"
-    1. ¿Cuántos píxeles mide un `font-size: 1.5rem` si no has tocado el de `html`?
-    2. Escribe en CSS una caja que ocupe el 50 % del ancho del padre y otra que ocupe el 90 % del ancho de la ventana.
-    3. ¿Por qué `rem` es más cómodo que `em` para tamaños de letra?
-
-# Bloque 5. Texto, fondos y enlaces
-
-## 5.1 Texto y fuentes
-
-| Propiedad | Para qué sirve | Ejemplo |
-|---|---|---|
-| `color` | Color del texto | `color: #222;` |
-| `font-family` | Tipo de letra, con alternativas | `font-family: "Segoe UI", Arial, sans-serif;` |
-| `font-size` | Tamaño | `font-size: 1.125rem;` |
-| `font-style` | Cursiva | `font-style: italic;` |
-| `text-align` | Alineación | `text-align: center;` |
-| `text-decoration` | Subrayado | `text-decoration: none;` |
-| `text-transform` | Mayúsculas o minúsculas | `text-transform: uppercase;` |
-
-En `font-family` se escribe una lista de alternativas separadas por comas. El navegador usa la primera que tenga instalada. Termina siempre con una **familia genérica** (`serif`, `sans-serif`, `monospace`) por si no hay ninguna de las anteriores. Los nombres con espacios van entre comillas.
-
-## 5.2 Fondos
-
-| Propiedad | Para qué sirve |
-|---|---|
-| `background-color` | Color de fondo |
-| `background-image` | Imagen de fondo: `url("fondo.png")` |
-| `background-repeat` | `repeat` (por defecto), `repeat-x`, `repeat-y` o `no-repeat` |
-| `background-position` | Dónde se coloca: `right top`, `center` |
-| `background-size` | `cover` para cubrir toda la caja, `contain` para que quepa entera |
-
-Con `background` se pueden escribir varias a la vez:
-
-```css
-body {
-  background: #ffffff url("arbol.png") no-repeat right top;
-}
-```
-
-## 5.3 Enlaces
-
-Un enlace tiene cuatro estados, y cada uno se estiliza con su pseudoclase.
-
-```css
-a:link    { color: #0f766e; }   /* sin visitar */
-a:visited { color: #6d28d9; }   /* visitado */
-a:hover   { color: #c2750f; text-decoration: underline; }   /* ratón encima */
-a:active  { color: #b91c1c; }   /* mientras se pulsa */
-```
-
-!!! ojo "Ojo"
-    El orden importa: `:hover` va después de `:link` y `:visited`, y `:active` después de `:hover`. Si los cambias, algunos estados dejan de verse.
-
-!!! comprueba "Comprueba"
-    1. Escribe un `font-family` con una fuente concreta y una genérica de reserva.
-    2. Haz que los enlaces no estén subrayados salvo cuando pasas el ratón por encima.
-    3. ¿Qué diferencia hay entre `background-size: cover` y `contain`?
-
-# Bloque 6. El modelo de caja
-
-## 6.1 Todo elemento es una caja
-
-!!! definicion "Modelo de caja"
-    Cada elemento HTML se dibuja como una caja con cuatro capas, de dentro hacia fuera: el **contenido**, el **relleno** (`padding`, espacio entre el contenido y el borde), el **borde** (`border`) y el **margen** (`margin`, espacio exterior que separa la caja de las demás).
-
-<figure><img src="imagenes/UT3-modelo-caja.png" alt="Modelo de caja: margen, borde, relleno y contenido"></figure>
+Una media query es un «si el viewport mide tanto, aplica estas reglas». El HTML no cambia.
 
 ```css
 .caja {
-  width: 300px;
-  padding: 20px;
-  border: 5px solid black;
-  margin: 10px;
+  background: navy;
+  font-size: 24px;
+}
+
+@media (max-width: 768px) {
+  .caja {
+    background: teal;
+    font-size: 18px;
+  }
 }
 ```
 
-El fondo (`background`) se pinta detrás del contenido y del relleno, pero no del margen.
+Por encima de 768 px, navy y 24 px. A 768 px o menos, teal y 18 px.
 
-Los atajos de `margin` y `padding` aceptan uno a cuatro valores:
+!!! definicion "Media query"
+    Bloque `@media` con una condición sobre el viewport (ancho, alto, orientación). Las reglas de dentro solo se aplican si la condición se cumple.
 
-| Escritura | Significado |
-|---|---|
-| `margin: 10px` | Los cuatro lados |
-| `margin: 10px 20px` | Arriba y abajo 10, izquierda y derecha 20 |
-| `margin: 10px 20px 5px 0` | Arriba, derecha, abajo, izquierda (el sentido del reloj) |
-| `margin: 0 auto` | Sin margen vertical y centrada horizontalmente (si tiene `width`) |
+## 5.2 Desktop first y mobile first
 
-## 6.2 Tamaño de las cajas
+**Desktop first:** escribes el CSS del portátil y, con `max-width`, recortas hacia el móvil.
 
-`width` y `height` dan el ancho y el alto. `max-width` y `min-width` ponen límites: la caja crece o se encoge dentro de ese rango. Con `auto`, el navegador calcula el tamaño según el contenido.
+**Mobile first:** escribes el CSS del móvil y, con `min-width`, añades reglas al agrandar.
+
+Los dos valen. En clase usaremos sobre todo `max-width`, que es el que sale en los ejercicios, y al final probarás uno con `min-width` para ver la diferencia.
+
+Un patrón habitual de menú:
 
 ```css
-.recuadro {
-  width: 50%;
-  max-width: 400px;
-  min-width: 200px;
+.menu {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .menu {
+    flex-direction: column;
+  }
 }
 ```
 
-## 6.3 `box-sizing`: cuánto ocupa una caja de verdad
-
-Por defecto (`content-box`), `width` mide solo el contenido, y el padding y el borde se suman por fuera. Con `border-box`, `width` incluye contenido, relleno y borde.
-
-!!! predice "Predice"
-    Una caja tiene `width: 300px; padding: 20px; border: 5px solid black;`. ¿Cuántos píxeles ocupa en horizontal con `content-box`? ¿Y con `border-box`? Mídelo en F12 antes de seguir.
-
-Con `content-box`: 300 + 20 + 20 + 5 + 5 = **350 px**. Con `border-box`: **300 px**.
-
-<figure><img src="imagenes/UT3-box-sizing.png" alt="Misma receta de width, padding y border: 350 px con content-box y 300 px con border-box"></figure>
-
-Muchos proyectos aplican `border-box` a todo para evitar sorpresas:
-
-```css
-* { box-sizing: border-box; }
-```
+En el portátil, fila. En el móvil, columna. Mismo HTML.
 
 !!! ojo "Ojo"
-    Los márgenes verticales de dos cajas seguidas se solapan: si una tiene `margin-bottom: 20px` y la siguiente `margin-top: 30px`, la separación es de 30 px, no de 50.
+    El punto de corte no es «el de Bootstrap» por obligación. Míralo con tu contenido: estrecha la ventana hasta que el diseño rompa, y pon el corte ahí. 600, 768 y 1024 px son puntos de partida, no leyes.
 
 !!! comprueba "Comprueba"
-    1. Calcula el ancho total de una caja con `width: 200px; padding: 10px; border: 2px solid; box-sizing: content-box;`.
-    2. ¿Cómo centras horizontalmente una caja de ancho fijo?
-    3. ¿Qué cambia en el ancho total si añades `box-sizing: border-box` al caso 1?
-
-# Bloque 7. Mostrar, ocultar y desbordar
-
-## 7.1 `display`
-
-`display` define qué tipo de caja es un elemento.
-
-<figure><img src="imagenes/UT3-display.png" alt="Tres valores de display: block, inline e inline-block"></figure>
-
-| Valor | Comportamiento |
-|---|---|
-| `block` | Ocupa todo el ancho y empieza en línea nueva. Respeta `width`, `height` y márgenes |
-| `inline` | Se coloca en la línea con el texto. Ignora `width` y `height` |
-| `inline-block` | Va en línea, pero respeta `width` y `height` |
-| `none` | El elemento desaparece y no ocupa sitio |
-
-Los `<p>`, `<div>` y `<h1>` son de tipo `block` por defecto; `<span>` y `<a>`, `inline`. Más adelante verás `flex` y `grid`, que son los valores con los que se colocan las cajas en la UT4.
-
-## 7.2 `visibility`
-
-`visibility: hidden` oculta el elemento pero **deja su hueco**. Con `display: none` el hueco desaparece también.
-
-!!! predice "Predice"
-    Tienes un `<h1>`, un `<h2>` y un `<h3>` seguidos y aplicas `visibility: hidden` al `<h2>`. ¿Se mueve el `<h3>` hacia arriba? ¿Y con `display: none`?
-
-## 7.3 `overflow`
-
-Cuando el contenido no cabe en la caja, `overflow` decide qué pasa.
-
-| Valor | Efecto |
-|---|---|
-| `visible` | El contenido se sale por fuera (por defecto) |
-| `hidden` | Se oculta lo que no cabe |
-| `scroll` | Barras de desplazamiento siempre |
-| `auto` | Barras solo si hacen falta |
-
-!!! comprueba "Comprueba"
-    1. Crea tres `<span>` con `padding: 10px` y borde. ¿Se respeta el relleno vertical en `inline`? ¿Y en `inline-block`?
-    2. Un `div` de 100 × 100 px con un texto largo: pruébalo con los cuatro valores de `overflow` y anota la diferencia.
+    1. ¿Hace falta un HTML distinto para el móvil si usas media queries?
+    2. ¿`max-width: 768px` se cumple en 800 px o en 700 px?
+    3. ¿Qué propiedad de Flexbox cambia un menú de fila a columna?
 
 # Anexo A. Glosario
 
 | Término | Significado |
 |---|---|
-| Regla | Selector más un bloque de declaraciones |
-| Declaración | Pareja `propiedad: valor;` |
-| Selector | Parte de la regla que dice a qué elementos se aplica |
-| Clase | Nombre reutilizable que se asigna con `class` y se elige con `.` |
-| Identificador | Nombre único que se asigna con `id` y se elige con `#` |
-| Pseudoclase | Selector por estado o posición, como `:hover` |
-| Pseudoelemento | Selector de una parte o contenido creado, como `::before` |
-| Herencia | Transmisión de un valor del padre a sus hijos |
-| Especificidad | Peso de un selector para decidir qué regla gana |
-| Modelo de caja | Contenido, relleno, borde y margen de cada elemento |
-| `rem` | Unidad relativa al tamaño de letra de la raíz |
+| Layout | Colocación de las cajas en la página |
+| Responsive | El mismo HTML se reorganiza según el ancho |
+| Contenedor flex | Elemento con `display: flex` |
+| Ítem flex | Hijo directo de un contenedor flex |
+| Eje principal | Dirección de `flex-direction` |
+| `fr` | Fracción del espacio libre en Grid |
+| Área | Región con nombre en `grid-template-areas` |
+| Media query | Bloque `@media` que aplica CSS según el viewport |
+| Breakpoint | Ancho en el que cambia el layout |
 
-# Anexo B. Mapa resumen
+# Anexo B. Mapa
 
 ```text
-Regla CSS = selector { propiedad: valor; }
-
-Quién gana:  !important  >  especificidad (id > clase > etiqueta)  >  orden
-Caja:        margin > border > padding > contenido
-Tamaño:      content-box suma padding y borde, border-box los incluye
-Visible:     display: none (sin hueco)   visibility: hidden (con hueco)
+Mismo HTML
+  -> Flexbox (1 dimensión): menú, fila de tarjetas
+  -> Grid (2 dimensiones): página entera, tablero, áreas
+  -> @media (max-width / min-width): cambia direction, columnas, tipo
 ```
 
 # Anexo C. Autoevaluación
 
 ## Preguntas cortas
 
-1. ¿Qué ventaja tiene separar HTML y CSS?
-2. Enumera las tres formas de incluir CSS en un HTML y di cuál se recomienda.
-3. ¿Cuál es la diferencia entre un `id` y una clase?
-4. ¿Qué elige `ul > li`? ¿Y `h2 + p`?
-5. ¿Qué propiedades se heredan normalmente y cuáles no?
+1. ¿Qué problema resuelve el diseño responsive que no resuelve hacer tres HTML?
+2. Cita tres propiedades del contenedor flex y di qué hace cada una.
+3. ¿Qué es `flex: 1`?
+4. ¿En qué se diferencia Grid de Flexbox?
+5. Escribe una media query que ponga `flex-direction: column` por debajo de 600 px.
 
 ## Tipo test
 
-1. ¿Qué selector tiene más especificidad?
-    - a) `p`
-    - b) `.aviso`
-    - c) `#aviso`
-    - d) `p.aviso`
-2. Con `box-sizing: content-box`, ¿cuánto ocupa horizontalmente una caja con `width: 200px; padding: 10px; border: 5px solid;`?
-    - a) 200 px
-    - b) 210 px
-    - c) 220 px
-    - d) 230 px
-3. ¿Qué hace `visibility: hidden`?
-    - a) Elimina el elemento y su hueco
-    - b) Oculta el elemento pero conserva su hueco
-    - c) Lo hace transparente al 50 %
-    - d) Lo saca de la página
-4. Un `div` con `font-size: 20px` contiene un párrafo con `font-size: 1.5em`. ¿Cuánto mide la letra del párrafo?
-    - a) 15 px
-    - b) 20 px
-    - c) 30 px
-    - d) 24 px
+1. `justify-content` reparte el espacio:
+    - a) En el eje cruzado
+    - b) En el eje principal
+    - c) Solo si hay `flex-wrap: wrap`
+    - d) Entre el padding y el borde
+2. `align-content`:
+    - a) Alinea un ítem suelto
+    - b) Alinea las líneas cuando hay wrap
+    - c) Es lo mismo que `align-items`
+    - d) Cambia el eje principal
+3. En Grid, `1fr 2fr` en un contenedor de 300 px (sin gap) mide:
+    - a) 100 px y 200 px
+    - b) 150 px y 150 px
+    - c) 1 px y 2 px
+    - d) 300 px y 600 px
 
 ## Razona
 
-1. Un compañero dice que su estilo `p { color: red; }` «no funciona» porque el texto sigue azul. Explica tres causas posibles y cómo comprobarías cada una con F12.
+Una tienda tiene cabecera, menú, listado de productos (tres por fila en portátil, uno en móvil) y un pie. Di qué pondrías en Grid, qué en Flexbox y qué media query escribirías. No hace falta el CSS entero: el criterio.

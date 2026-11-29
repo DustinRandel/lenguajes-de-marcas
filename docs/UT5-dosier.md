@@ -1,5 +1,5 @@
 ---
-title: "JavaScript en el navegador"
+title: "XML y JSON"
 subtitulo: "UT5. Dosier de apuntes"
 modulo: "0373. Lenguajes de marcas y sistemas de gestión de información"
 curso: "2026-2027"
@@ -10,217 +10,220 @@ ut: "UT5"
 
 # Cómo usar este dosier {.nobreak}
 
-HTML describe. CSS pinta. JavaScript **reacciona**: un clic, un texto que cambia, un formulario que se comprueba antes de enviar. Es el primer lenguaje de programación del módulo, y se ejecuta en el navegador.
+Hasta ahora el marcado servía para **mostrar** (HTML) o para **pintar** (CSS). XML y JSON sirven para **guardar e intercambiar datos** entre programas. Un archivo de alumnos, un catálogo, la respuesta de una API: no se ven como una página, se leen como un árbol de información.
 
-Copia los ejemplos a un `script.js` enlazado al final del `body`. F12, pestaña Consola, es donde salen los errores.
+Copia los ejemplos, ábrelos en el editor y, si puedes, en el navegador. Un XML mal cerrado se queja; un JSON con una coma de más también.
 
-<!-- Notas del profesor: cronograma UF4 desde 18/02. Diapositivas antiguas «Introducción a interacción web con Javascript» y «JavaScript para Formularios». -->
+<!-- Notas del profesor: cronograma UF5 desde 13/04. Las diapositivas antiguas son imágenes; este dosier reconstruye el temario habitual (árbol XML, bien formado, JSON, cuándo usar cada uno). -->
 
 ## Qué vas a aprender
 
 Al terminar esta unidad deberías ser capaz de:
 
-- **Enlazar** un archivo `.js` al HTML y verlo ejecutar.
-- **Declarar** datos con `let` y `const`.
-- **Seleccionar** un elemento del DOM y cambiar su texto o su estilo.
-- **Reaccionar** a un clic con `addEventListener`.
-- **Explicar** por qué el script va al final del `body`.
+- **Escribir** un XML bien formado, con una sola raíz y etiquetas propias.
+- **Dibujar** el árbol de un documento XML.
+- **Escribir** un JSON con objetos, arrays, strings y números.
+- **Traducir** el mismo dato de XML a JSON y al revés.
+- **Elegir** XML o JSON según quién lo va a leer.
 
 ## Índice
 
 | | Bloque |
 |---|---|
-| [1](#bloque-1-que-es-javascript-y-como-se-incluye) | Qué es JavaScript y cómo se incluye |
-| [2](#bloque-2-variables-y-funciones) | Variables y funciones |
-| [3](#bloque-3-el-dom) | El DOM |
-| [4](#bloque-4-eventos) | Eventos |
+| [1](#bloque-1-xml-etiquetas-propias-y-un-arbol) | XML: etiquetas propias y un árbol |
+| [2](#bloque-2-bien-formado-y-nombres) | Bien formado y nombres |
+| [3](#bloque-3-json-datos-sin-etiquetas) | JSON: datos sin etiquetas |
+| [4](#bloque-4-xml-o-json) | XML o JSON |
 | A | Glosario |
 | B | Mapa |
 | C | Autoevaluación |
 
-# Bloque 1. Qué es JavaScript y cómo se incluye
+# Bloque 1. XML: etiquetas propias y un árbol
 
-## 1.1 El tercer lenguaje del navegador
+## 1.1 No es HTML con otro nombre
 
-El navegador entiende HTML, CSS y JavaScript. Los dos primeros no ejecutan nada. JavaScript sí: tiene variables, condiciones, bucles y funciones.
+En HTML las etiquetas ya existen (`p`, `h1`, `a`). En XML **las inventas tú**, adaptadas al dato: `alumno`, `pelicula`, `pedido`. El navegador no sabe cómo pintarlas. Otro programa sí sabe leerlas.
 
-!!! definicion "JavaScript"
-    Lenguaje de programación que el navegador ejecuta. Sirve para reaccionar a lo que hace el usuario y para cambiar el documento que ya está en pantalla, sin recargar la página.
-
-## 1.2 Un archivo externo, al final del body
-
-```html
-<body>
-  <h1 id="titulo">Hola</h1>
-  <button id="boton">Cambiar</button>
-  <script src="script.js"></script>
-</body>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<alumnos>
+  <alumno>
+    <nombre>Marta</nombre>
+    <curso>1.º DAW</curso>
+  </alumno>
+  <alumno>
+    <nombre>Pau</nombre>
+    <curso>1.º DAW</curso>
+  </alumno>
+</alumnos>
 ```
 
-El `script` al final asegura que el HTML ya está leído cuando el JS busca `#titulo`. Si lo pones en el `head` sin más, `getElementById` devuelve `null`.
+La primera línea es la declaración. `alumnos` es la **raíz**: hay una y solo una. Cada `alumno` es un hijo, con sus propios hijos.
+
+!!! definicion "XML"
+    Lenguaje de marcas extensible para describir datos con etiquetas propias. Es un metalenguaje: con él se definen otros (RSS, SVG, XHTML). Su forma es un árbol con un único nodo raíz.
+
+## 1.2 El árbol se lee de arriba abajo
+
+```text
+alumnos
+  alumno
+    nombre: Marta
+    curso: 1.º DAW
+  alumno
+    nombre: Pau
+    curso: 1.º DAW
+```
+
+Los atributos van en la apertura (`<alumno id="a1">`) y no tienen hijos. Si un dato tiene estructura, mejor un elemento hijo que un atributo.
+
+!!! comprueba "Comprueba"
+    1. ¿Puedes tener dos raíces en un XML?
+    2. ¿El navegador pinta `<alumno>` como pinta `<p>`?
+    3. Dibuja el árbol de un `pedido` con `cliente` y dos `linea` (producto y cantidad).
+
+# Bloque 2. Bien formado y nombres
+
+## 2.1 Reglas que no se negocian
+
+Un XML **bien formado** cumple:
+
+- Una sola raíz.
+- Etiquetas cerradas, en orden (no se cruzan).
+- Mayúsculas y minúsculas cuentan: `<Nombre>` no cierra `<nombre>`.
+- Atributos con valor entre comillas.
+- Caracteres especiales en el contenido: `&lt;`, `&gt;`, `&amp;`.
+
+Si falta un cierre, el documento no vale. El navegador no «arregla» el XML como a veces hace con el HTML.
 
 !!! ojo "Ojo"
-    `script.js` no es CSS: no va con `link rel="stylesheet"`. Va con `<script src="…">`. Y se cierra.
+    `<br>` suelto en XML no vale. O lo cierras (`<br></br>`) o la forma vacía (`<br/>`). En tus datos, casi nunca hace falta una etiqueta vacía.
 
-!!! comprueba "Comprueba"
-    1. ¿JavaScript es un lenguaje de marcas?
-    2. ¿Por qué el script se pone al final del body?
-    3. ¿Qué pestaña de F12 enseña `console.log`?
+## 2.2 Nombres de etiqueta
 
-# Bloque 2. Variables y funciones
+Empiezan por letra o `_`. No empiezan por número. Sin espacios. `1alumno` no vale; `alumno1` sí.
 
-## 2.1 let y const
-
-```js
-let contador = 0;
-const PI = 3.14;
-contador = contador + 1;
-```
-
-`let` se puede reasignar. `const` no. Los dos viven en el bloque donde los declaras. Olvida `var` en este módulo.
-
-Las cadenas van con comillas. Los números, sin ellas. `===` compara valor y tipo (`"5" === 5` es falso).
-
-## 2.2 Una función es un bloque con nombre
-
-```js
-function saludar(nombre) {
-  return "Hola, " + nombre;
-}
-
-const saludar2 = (nombre) => "Hola, " + nombre;
-```
-
-Las dos formas se usan. Empieza por `function` hasta que te salga natural.
-
-!!! comprueba "Comprueba"
-    1. ¿Puedes hacer `PI = 3` si `PI` es `const`?
-    2. ¿`"5" === 5`?
-    3. ¿Dónde vive un `let` declarado dentro de una función?
-
-# Bloque 3. El DOM
-
-## 3.1 El HTML como árbol de objetos
-
-Cuando el navegador lee el HTML, construye un árbol: el DOM. JavaScript habla con ese árbol, no con el archivo.
-
-```js
-const titulo = document.getElementById("titulo");
-titulo.textContent = "Cartelera de la semana";
-titulo.style.color = "teal";
-```
-
-`getElementById` devuelve **un** elemento. `querySelector(".ficha")` devuelve el primero que cumple el selector CSS. `querySelectorAll` devuelve una lista.
-
-!!! definicion "DOM"
-    Representación en árbol del documento HTML, viva en memoria. JavaScript la lee y la cambia: texto, atributos, clases, estilos.
-
-`textContent` pone texto plano. `innerHTML` interpreta marcas: no lo uses con texto que venga del usuario.
-
-## 3.2 Lo que cambias es el documento en pantalla
-
-El archivo `index.html` no se reescribe. Si recargas, vuelves al HTML original. Eso es normal.
+Los comentarios son `<!-- ... -->`, igual que en HTML. No se ven como dato.
 
 !!! predice "Predice"
-    Un `h1` con id titulo. El script hace `document.getElementById("Titulo")` (mayúscula). ¿Qué sale en consola si luego haces `.textContent = "Hola"`?
+    ¿Este fragmento está bien formado? `<curso><nombre>DAW</Curso></nombre>`
 
 !!! comprueba "Comprueba"
-    1. ¿`getElementById` usa almohadilla?
-    2. ¿Cuál es más seguro con texto del usuario, `textContent` o `innerHTML`?
-    3. Si el script corre antes de existir el h1, ¿qué devuelve `getElementById`?
+    1. ¿`<Alumno>` cierra `<alumno>`?
+    2. ¿Hace falta `<?xml …?>` para que sea XML?
+    3. ¿Cómo escribes el carácter `&` dentro de un texto?
 
-# Bloque 4. Eventos
+# Bloque 3. JSON: datos sin etiquetas
 
-## 4.1 El clic no es magia: te suscribes
+## 3.1 Llaves, corchetes y comas
 
-```js
-const boton = document.getElementById("boton");
-const titulo = document.getElementById("titulo");
+JSON no es un lenguaje de marcas: no hay etiquetas. Es texto con una sintaxis de objetos y listas, nació en JavaScript y lo usan casi todas las APIs.
 
-boton.addEventListener("click", () => {
-  titulo.textContent = "Has pulsado";
-});
+```json
+{
+  "alumnos": [
+    {"nombre": "Marta", "curso": "1.º DAW"},
+    {"nombre": "Pau", "curso": "1.º DAW"}
+  ]
+}
 ```
 
-`addEventListener` recibe el nombre del evento (`click`, `input`, `submit`) y una función. Cada clic ejecuta esa función.
+| Qué | Cómo se escribe |
+|---|---|
+| Objeto | `{ "clave": valor, … }` |
+| Array | `[ valor, valor, … ]` |
+| String | `"entre comillas dobles"` |
+| Número | `3`, `1.5` (punto, no coma) |
+| Booleanos | `true`, `false` (minúsculas) |
+| Nulo | `null` |
 
-!!! definicion "Evento"
-    Suceso del documento o del usuario (clic, tecla, envío de formulario) al que JavaScript puede enganchar una función.
+Las claves van siempre entre comillas dobles. Sin coma después del último elemento. Sin comentarios.
 
-## 4.2 Un ejemplo que se prueba entero
+!!! definicion "JSON"
+    Formato de texto para intercambiar datos: objetos y arrays, con tipos simples (string, número, boolean, null). No es un lenguaje de marcas.
 
-```html
-<h1 id="titulo">Hola</h1>
-<button id="boton">Cambiar</button>
-<script src="script.js"></script>
-```
+## 3.2 El mismo dato, las dos formas
 
-```js
-document.getElementById("boton").addEventListener("click", () => {
-  document.getElementById("titulo").textContent = "Hola, JavaScript";
-});
-```
-
-Abre la página, pulsa, mira el título. En Consola no debería haber errores en rojo.
+El XML de Marta y Pau de arriba es el JSON de este bloque. XML nombra cada pieza con una etiqueta. JSON nombra las claves del objeto. Los dos describen el mismo árbol.
 
 !!! ojo "Ojo"
-    `onclick="…"` en el HTML mezcla marcado y programa. En este módulo, los eventos van en el `.js`.
+    En JSON el decimal es `1.5`, no `1,5`. Una coma de más al final de un array tumba el archivo entero.
 
 !!! comprueba "Comprueba"
-    1. ¿Qué dos argumentos recibe `addEventListener`?
-    2. ¿Hace falta recargar para ver el cambio de `textContent` después de un clic?
-    3. ¿Dónde escribirías el `addEventListener`, en el HTML o en el JS?
+    1. ¿JSON es un lenguaje de marcas?
+    2. Reescribe el JSON de alumnos como XML.
+    3. ¿Vale `{nombre: Marta}` sin comillas?
+
+# Bloque 4. XML o JSON
+
+## 4.1 Quién lo va a leer
+
+| | XML | JSON |
+|---|---|---|
+| Marcas | Sí, etiquetas propias | No |
+| Árbol | Elementos e hijos | Objetos y arrays |
+| Atributos | Sí | No (todo es clave de objeto) |
+| Comentarios | Sí | No |
+| Típico | Configuración, documentos, SVG | APIs web, JavaScript |
+
+Si el dato lo consume JavaScript en el navegador, JSON. Si necesitas atributos, espacios de nombres o un documento largo con mezcla de texto y estructura, XML. Los dos son texto plano.
+
+!!! ejemplo "Ejemplo"
+    La lista de películas que pide la web del videoclub, JSON. Un recetario con párrafos, listas y metadatos que tiene que validar un esquema, XML.
+
+!!! comprueba "Comprueba"
+    1. ¿Dónde pondrías atributos, en XML o en JSON?
+    2. Una API que devuelve tres productos al front: ¿qué formato esperas?
+    3. ¿Por qué JSON no lleva comentarios?
 
 # Anexo A. Glosario
 
 | Término | Significado |
 |---|---|
-| JavaScript | Lenguaje de programación del navegador |
-| DOM | Árbol en memoria del HTML |
-| `let` / `const` | Declaración de datos; `const` no se reasigna |
-| `getElementById` | Busca un elemento por su id, sin almohadilla |
-| `textContent` | Texto plano de un elemento |
-| Evento | Clic, tecla, envío… |
-| `addEventListener` | Engancha una función a un evento |
+| Raíz | Único elemento que contiene a todos los demás en XML |
+| Bien formado | XML que cumple las reglas de sintaxis |
+| Metalenguaje | Lenguaje para definir otros lenguajes |
+| JSON | Formato de datos con objetos y arrays |
+| Array | Lista ordenada de valores, entre corchetes |
+| Clave | Nombre de un campo en un objeto JSON |
 
 # Anexo B. Mapa
 
 ```text
-HTML (estructura) + CSS (aspecto) + JS (comportamiento)
-  script src al final del body
-  let / const / function
-  document.getElementById / querySelector
-  textContent, style
-  addEventListener("click", …)
+Datos (no páginas)
+  XML: una raíz, etiquetas propias, árbol, bien formado
+  JSON: { } y [ ], claves entre comillas, sin comentarios
+  Mismo árbol, dos escrituras
+  JS en el navegador suele hablar JSON
 ```
 
 # Anexo C. Autoevaluación
 
 ## Preguntas cortas
 
-1. ¿Por qué JavaScript no es un lenguaje de marcas?
-2. Escribe el `script` para enlazar `app.js` al final del body.
-3. Diferencia `textContent` e `innerHTML`.
-4. Escribe el `addEventListener` de un botón que ponga «Ok» en un párrafo.
+1. Escribe un XML de dos películas con título y año, una sola raíz.
+2. ¿Qué regla rompe `<a><b></a></b>`?
+3. Escribe el JSON equivalente.
+4. Cita dos diferencias entre XML y JSON.
 
 ## Tipo test
 
-1. `getElementById("titulo")` busca:
-    - a) `#titulo` en CSS
-    - b) El id `titulo`, sin almohadilla
-    - c) Todas las clases `titulo`
-    - d) El tag `titulo`
-2. `const n = 1; n = 2;`:
-    - a) Vale, n pasa a 2
-    - b) Error: const no se reasigna
-    - c) Vale solo dentro de una función
-    - d) Vale si n era un string
-3. El script en el `head` sin esperar al HTML:
-    - a) Encuentra igual los id
-    - b) Puede devolver `null`
-    - c) Convierte el HTML en DOM dos veces
-    - d) Ignora el CSS
+1. Un XML con dos elementos sueltos al mismo nivel, sin padre:
+    - a) Está bien formado
+    - b) Falta la raíz única
+    - c) El navegador lo convierte a HTML
+    - d) Es JSON
+2. En JSON, `true`:
+    - a) Va entre comillas
+    - b) Va en minúsculas, sin comillas
+    - c) Se escribe `True`
+    - d) No existe, se usa `1`
+3. Las claves de un objeto JSON:
+    - a) Pueden ir sin comillas
+    - b) Van entre comillas dobles
+    - c) Van entre comillas simples
+    - d) Solo si tienen un espacio
 
 ## Razona
 
-Un compañero pone `onclick="cambiar()"` en el botón y la función en un `script` del `head`. El botón «no hace nada». ¿Por qué y cómo lo harías tú?
+Secretaría quiere un fichero de alumnos que lea un programa Java de hace quince años y, a la vez, la web nueva en JavaScript. ¿Un formato o dos? ¿Por qué?

@@ -1,5 +1,5 @@
 ---
-title: "El documento HTML"
+title: "CSS"
 subtitulo: "UT2. Dosier de apuntes"
 modulo: "0373. Lenguajes de marcas y sistemas de gestión de información"
 curso: "2026-2027"
@@ -10,271 +10,494 @@ ut: "UT2"
 
 # Cómo usar este dosier {.nobreak}
 
-En la UT1 escribiste el primer `index.html` y lo abriste. Aquí entra el documento de verdad: qué va en el `head`, cómo se anidan las etiquetas, listas, enlaces, imágenes y tablas de datos.
+En la UT1 escribiste documentos HTML: el navegador ya sabe qué es un título, qué es un párrafo y qué es una tabla. Ahora toca decidir **cómo se ven**. De eso se encarga CSS, y lo vas a usar en todo lo que queda de módulo.
 
-Copia los ejemplos, rómpelos a propósito y mira qué hace el navegador. F12, pestaña Elementos, es tu sitio de trabajo.
+Este dosier crece bloque a bloque a medida que avanzamos en clase. Léelo con el editor y el navegador abiertos: copia cada ejemplo, cambia un valor y mira qué pasa. Con F12, en el panel «Estilos», ves qué reglas se aplican a cada elemento y cuáles quedan tachadas.
 
-<!-- Notas del profesor: UF1 Html, ya examinada el 12/11. Se reordena el material de «Introducción al documento HTML» y «Estructura, etiquetas y tablas». Formularios y rutas relativas siguen en la carpeta UF1. -->
+<!-- Notas del profesor: bloque 1 a partir de «1. Introducción a CSS» (diapositivas «UT2. Presentación: Introducción a CSS») y del ejercicio «UT2. Ejercicio 1: Selectores». Los siguientes bloques se añaden cuando se den. -->
+
+A lo largo del texto encontrarás estas cajas:
+
+!!! definicion "Definición"
+    Un término que tienes que saber explicar con tus propias palabras.
+
+!!! ejemplo "Ejemplo"
+    Un caso concreto con su código.
+
+!!! predice "Predice"
+    Un código para pensar cómo se verá antes de mirar el resultado.
+
+!!! ojo "Ojo"
+    Un error típico o una confusión frecuente.
+
+!!! comprueba "Comprueba"
+    Preguntas cortas al final de cada bloque. Si no sabes contestarlas sin mirar, vuelve a leer el bloque.
 
 ## Qué vas a aprender
 
-Al terminar esta unidad deberías ser capaz de:
+Al terminar este bloque deberías ser capaz de:
 
-- **Escribir** un documento HTML5 con DOCTYPE, `html`, `head` y `body`.
-- **Anidar** etiquetas con criterio y poner atributos entre comillas.
-- **Marcar** títulos, párrafos, listas, enlaces e imágenes.
-- **Crear** una tabla de datos con `table`, `tr`, `th` y `td`.
-- **Explicar** qué va en el `head` (charset, title) y qué se ve en el `body`.
+- **Explicar** por qué se separa el contenido (HTML) de la presentación (CSS).
+- **Escribir** reglas CSS con su selector y sus declaraciones, y comentarlas.
+- **Enlazar** una hoja de estilos externa con `link` y saber cuándo usar las otras dos formas.
+- **Elegir** el selector justo: etiqueta, clase, id, descendiente o agrupación.
+- **Predecir** qué regla gana cuando varias afectan al mismo elemento: herencia, especificidad y orden.
 
 ## Índice
 
 | | Bloque |
 |---|---|
-| [1](#bloque-1-el-documento-html5) | El documento HTML5 |
-| [2](#bloque-2-etiquetas-atributos-y-anidacion) | Etiquetas, atributos y anidación |
-| [3](#bloque-3-texto-listas-y-divisiones) | Texto, listas y divisiones |
-| [4](#bloque-4-enlaces-e-imagenes) | Enlaces e imágenes |
-| [5](#bloque-5-tablas-de-datos) | Tablas de datos |
+| [1](#bloque-1-introduccion-a-css) | Introducción a CSS |
 | A | Glosario |
-| B | Mapa |
+| B | Mapa resumen |
 | C | Autoevaluación |
 
-# Bloque 1. El documento HTML5
+# Bloque 1. Introducción a CSS
 
-## 1.1 El navegador pide un archivo, no magia
+## 1.1 Qué es CSS
 
-Cuando escribes una dirección, tu navegador (el cliente) pide al servidor unos archivos: HTML, CSS, imágenes. El HTML es texto plano. El navegador lo interpreta y pinta la página. Clic derecho, «Ver código fuente», enseña exactamente eso.
+HTML dice **qué es** cada cosa: esto es un título, esto es una lista, esto es un enlace. No dice de qué color es el título ni a qué distancia está la lista. Eso lo dice otro lenguaje que va aparte: CSS.
 
-!!! definicion "HTML"
-    Lenguaje de marcas para crear páginas web. Define la estructura y el contenido. El aspecto lo pone CSS y el comportamiento, JavaScript. La versión actual es HTML5.
+!!! definicion "Definición"
+    **CSS** (*Cascading Style Sheets*, hojas de estilo en cascada) es el lenguaje que controla el aspecto visual de un documento HTML mediante **reglas**. HTML pone el contenido y CSS, la presentación.
 
-## 1.2 El esqueleto no se improvisa
+Separar las dos cosas tiene ventajas claras:
+
+- **Un mismo contenido, varias presentaciones.** Cambias la hoja de estilos y la página entera cambia de aspecto, sin tocar el HTML.
+- **Un solo archivo para todo el sitio.** Si cien páginas usan la misma hoja de estilos, cambiar el color de los títulos es cambiar una línea.
+- **HTML más limpio.** El documento solo tiene estructura y contenido, así que se lee y se mantiene mejor.
+
+<figure><img src="imagenes/UT2-contenido-presentacion.png" alt="El mismo HTML con dos hojas de estilo distintas da dos páginas con aspecto distinto"></figure>
+
+## 1.2 Anatomía de una regla
+
+Una hoja de estilos es una lista de reglas. Cada regla tiene dos partes:
+
+- El **selector**: a qué elementos del HTML se aplica.
+- El **bloque de declaraciones**, entre llaves: una o más declaraciones separadas por punto y coma. Cada declaración es una **propiedad** y un **valor**, separados por dos puntos.
+
+<figure><img src="imagenes/UT2-anatomia-regla.png" alt="Una regla CSS: el selector y, entre llaves, las declaraciones propiedad: valor"></figure>
+
+!!! definicion "Definición"
+    Una **regla CSS** es un selector seguido de un bloque de declaraciones `{ propiedad: valor; }`. El **selector** decide a qué elementos se aplica y las **declaraciones**, qué cambia y cómo.
+
+```css
+h1 {
+    color: navy;        /* propiedad color, valor navy */
+    text-align: center;
+}
+```
+
+Los **comentarios** van entre `/*` y `*/` y pueden ocupar una línea o varias. El navegador los ignora: sirven para explicar el código o para desactivar una regla sin borrarla.
+
+```css
+/* Títulos de la portada */
+h1 {
+    color: navy;
+}
+
+/*
+p {
+    color: gray;
+}
+Esta regla está desactivada: el navegador no la lee.
+*/
+```
+
+!!! ojo "Ojo"
+    Si te olvidas un punto y coma, la declaración siguiente se rompe y el navegador la ignora sin avisar. Si algo no cambia, mira primero la puntuación.
+
+## 1.3 Dónde se escribe el CSS
+
+Hay tres sitios donde poner CSS. En un proyecto real casi siempre se usa el primero.
+
+<figure><img src="imagenes/UT2-tres-formas.png" alt="Tres sitios donde escribir CSS: en el elemento, en el documento y en un archivo externo"></figure>
+
+**Hoja de estilos externa.** Las reglas van en un archivo `.css` aparte y cada página lo enlaza con la etiqueta `link`, dentro del `head`. Es lo ideal cuando el mismo estilo se usa en más de una página: cambias un solo archivo y cambia todo el sitio. Además, se pueden cargar hojas distintas según algunas condiciones (por ejemplo, desde JavaScript o desde el propio HTML).
 
 ```html
-<!DOCTYPE html>
-<html lang="es">
-  <head>
+<head>
     <meta charset="UTF-8">
-    <title>Videoclub La Palma</title>
-  </head>
-  <body>
-    <h1>Cartelera</h1>
-  </body>
-</html>
+    <title>Especial GOTY</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
 ```
 
-| Pieza | Para qué |
-|---|---|
-| `<!DOCTYPE html>` | Dice al navegador: esto es HTML5 |
-| `<html lang="es">` | Raíz del documento. `lang` ayuda al lector de pantalla y al corrector |
-| `<head>` | Datos para el navegador: no se ven en la página |
-| `<meta charset="UTF-8">` | Tildes y eñes bien. Sin esto, «año» puede salir raro |
-| `<title>` | Texto de la pestaña |
-| `<body>` | Lo que se ve |
+La etiqueta `link` va siempre dentro del `head` y necesita dos atributos:
+
+- `rel="stylesheet"`: le dice al navegador que lo enlazado es una hoja de estilos.
+- `href`: la ruta del archivo. Las rutas relativas funcionan igual que en los enlaces y las imágenes de la UT1.
+
+El archivo `.css` no necesita nada más que su extensión y las reglas: ni etiquetas ni cabecera.
+
+**Hoja de estilos interna.** Las reglas van dentro del propio HTML, en una etiqueta `style` dentro del `head`. Sirve para una sola página o para hacer pruebas rápidas.
+
+```html
+<head>
+    <style>
+        body { background-color: black; }
+        h1 { color: maroon; margin-left: 40px; }
+    </style>
+</head>
+```
+
+**Estilo en línea.** El atributo `style` en un elemento concreto: `<p style="color: red;">`. Solo afecta a ese elemento y hay que repetirlo en cada uno, así que casi nunca es buena idea.
 
 !!! ojo "Ojo"
-    El `title` no es el `h1`. El título de la pestaña va en el `head`. El título visible, en el `body`.
+    Si la ruta del `href` está mal, la página se ve sin estilos y el navegador no muestra ningún error en pantalla. Abre F12, pestaña «Red» o «Consola», y busca un error 404 con el nombre de tu archivo.
 
-!!! comprueba "Comprueba"
-    1. ¿Qué pasa si omites el charset y escribes «Mallorca»?
-    2. ¿Dónde aparece el texto de `<title>`?
-    3. ¿El `DOCTYPE` se cierra?
+## 1.4 Selectores básicos
 
-# Bloque 2. Etiquetas, atributos y anidación
+Los selectores sirven para «encontrar» los elementos del HTML a los que se aplica una regla: por su etiqueta, su clase, su id, su posición dentro de otros elementos y más.
 
-## 2.1 Anatomía de un elemento
+!!! definicion "Definición"
+    Un **selector** es el patrón que indica a qué elementos del documento se aplica una regla.
 
-Un elemento con contenido tiene apertura, contenido y cierre:
+### Selector de etiqueta
 
-```html
-<p>Un párrafo con <strong>énfasis</strong>.</p>
-```
-
-Algunos no tienen contenido y no se cierran: `<img>`, `<br>`, `<hr>`, `<meta>`.
-
-!!! definicion "Elemento HTML"
-    Unidad del documento: una etiqueta de apertura (con o sin atributos), un contenido opcional y, si lo hay, una etiqueta de cierre. El navegador no enseña las marcas: enseña el resultado.
-
-Los atributos van en la apertura, con el valor entre comillas:
-
-```html
-<img src="cartel.jpg" alt="Cartel de Dune">
-```
-
-`id` es único en la página. `class` se puede repetir. `title` (el atributo) es el texto al pasar el ratón, no el de la pestaña.
-
-## 2.2 Anidar con orden
-
-Se abre por fuera y se cierra por dentro, como cajas:
-
-```html
-<p>Correcto: <em>énfasis</em>.</p>
-```
-
-Esto está mal: `<p><em>énfasis</p></em>`. El navegador a veces «arregla» el HTML roto y el resultado te despista. En XML no te lo perdona.
-
-HTML no distingue mayúsculas, pero se escribe en minúsculas. Los espacios de más en el fuente no se ven en la página: para un salto visible usas `<br>` o, mejor, otro párrafo.
+Se aplica a **todos** los elementos de esa etiqueta. Se escribe con el nombre de la etiqueta: `p`, `h1`, `li`…
 
 !!! predice "Predice"
-    `<p>Hola     mundo</p>` con cinco espacios. ¿Se ven los cinco en el navegador?
+    ```css
+    p {
+        text-align: center;
+        color: red;
+    }
+    ```
+    ```html
+    <p>¡Buenos días, patatas frías!</p>
+    <p>Otro párrafo</p>
+    <div>Sección con texto</div>
+    ```
+    ¿Qué líneas salen rojas y centradas?
 
-!!! comprueba "Comprueba"
-    1. Cita dos etiquetas que no se cierran.
-    2. ¿El valor de un atributo va con comillas o sin ellas?
-    3. ¿Puedes poner un `<p>` dentro de otro `<p>`?
+<figure><img src="imagenes/UT2-resultado-etiqueta.png" alt="Los dos párrafos salen rojos y centrados; el div no cambia"></figure>
 
-# Bloque 3. Texto, listas y divisiones
+Los dos párrafos cambian; el `div` no, porque no es un `p`.
 
-## 3.1 Títulos y párrafos
+### Selector de clase
 
-`h1` a `h6` son títulos, no tamaños de letra. Un `h1` por página, como regla de trabajo. El párrafo es `<p>`. Un salto de línea suelto en el fuente no pinta un renglón nuevo.
+Se aplica a los elementos que tienen ese valor en el atributo `class`. Se escribe con un punto delante: `.center`. Varios elementos pueden compartir la misma clase, aunque sean de etiquetas distintas.
 
-`<div>` agrupa. No significa nada por sí solo: sirve para maquetar cuando no hay una etiqueta con sentido (eso lo aprovecha CSS). Si es un menú, usa `<nav>`; si es el contenido principal, `<main>`.
+!!! predice "Predice"
+    ```css
+    .center {
+        text-align: center;
+        color: red;
+    }
+    ```
+    ```html
+    <h1 class="center">Encabezado centrado</h1>
+    <p class="center">Párrafo centrado.</p>
+    <p>Párrafo 2</p>
+    <p>Párrafo 3</p>
+    ```
+    ¿Qué elementos cambian?
 
-## 3.2 Listas
+<figure><img src="imagenes/UT2-resultado-clase.png" alt="El h1 y el primer párrafo, que tienen la clase center, salen rojos y centrados"></figure>
 
-```html
-<ul>
-  <li>Dune</li>
-  <li>El padrino</li>
-</ul>
+### Etiqueta con clase
 
-<ol>
-  <li>Alquilar</li>
-  <li>Devolver</li>
-</ol>
+Se puede limitar una clase a un tipo de elemento escribiendo la etiqueta y la clase juntas, sin espacio: `p.center` solo afecta a los `p` que tienen la clase `center`. Con el mismo HTML de antes:
+
+```css
+p.center {
+    text-align: center;
+    color: red;
+}
 ```
 
-`ul` no ordena. `ol` numera. El ítem siempre es `li`. Se pueden anidar listas dentro de un `li`.
+<figure><img src="imagenes/UT2-resultado-etiqueta-clase.png" alt="Solo el párrafo con la clase center cambia; el h1 con la misma clase no"></figure>
 
-!!! comprueba "Comprueba"
-    1. ¿Qué etiqueta usarías para el menú de la web?
-    2. ¿`h1` es un tamaño de fuente?
-    3. ¿Puede un `li` contener otro `ul`?
+El `h1` tiene la clase `center`, pero no es un `p`: no cambia.
 
-# Bloque 4. Enlaces e imágenes
+### Selector de id
 
-## 4.1 El atributo href
+Se aplica al elemento que tiene ese valor en el atributo `id`. Se escribe con una almohadilla: `#para1`. Como un `id` no se puede repetir en la misma página, este selector se usa para un solo elemento.
 
-```html
-<a href="https://www.santjosepobrer.es">El colegio</a>
-<a href="cartelera.html">Cartelera</a>
-<a href="#pie">Ir al pie</a>
-```
+!!! predice "Predice"
+    ```css
+    #para1 {
+        text-align: center;
+        color: red;
+    }
+    ```
+    ```html
+    <p id="para1">¡Buenos días, patatas frías!</p>
+    <p>Otro párrafo</p>
+    <p id="para2">Otro párrafo más</p>
+    ```
+    ¿Cuántos párrafos cambian?
 
-- Una URL absoluta empieza por `https://`.
-- Una relativa, por el nombre de un archivo o una carpeta (lo mismo que en las rutas de siempre).
-- Un ancla `#pie` salta al elemento con `id="pie"` de la misma página.
+<figure><img src="imagenes/UT2-resultado-id.png" alt="Solo el párrafo con id para1 sale rojo y centrado"></figure>
 
-## 4.2 img siempre con alt
-
-```html
-<img src="imagenes/dune.jpg" alt="Cartel de Dune, arena y un personaje">
-```
-
-Sin `alt`, si la imagen no carga no hay recado, y el lector de pantalla no sabe qué hay. `width` y `height` reservan el hueco; el tamaño visual fino se deja para CSS.
+| Selector | Se escribe | Se aplica a |
+|---|---|---|
+| Etiqueta | `p` | Todos los `p` |
+| Clase | `.center` | Todos los elementos con `class="center"` |
+| Etiqueta con clase | `p.center` | Solo los `p` con `class="center"` |
+| Id | `#para1` | El único elemento con `id="para1"` |
 
 !!! ojo "Ojo"
-    `alt=""` (vacío) es para adornos. `alt` ausente es un fallo. No pongas «imagen de» en el alt: ya se sabe que es una imagen.
+    `p.center` (sin espacio) y `p .center` (con espacio) no son lo mismo. El primero es un `p` con clase `center`; el segundo, cualquier elemento con clase `center` que esté **dentro** de un `p`. Lo ves en el apartado siguiente.
 
-!!! comprueba "Comprueba"
-    1. ¿Qué href usarías para saltar al `id="contacto"` de la misma página?
-    2. ¿`img` tiene etiqueta de cierre?
-    3. ¿Para qué sirve `alt` si la imagen se ve bien?
+## 1.5 Selector descendiente y agrupación
 
-# Bloque 5. Tablas de datos
+### Selector descendiente
 
-## 5.1 Solo para datos
-
-Una tabla organiza filas y columnas. La pregunta: ¿tendría sentido en una hoja de cálculo? Si sí, va en una tabla. Si no (maquetar la página entera), no.
-
-```html
-<table>
-  <caption>Alquileres de la semana</caption>
-  <thead>
-    <tr>
-      <th>Película</th>
-      <th>Días</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Dune</td>
-      <td>3</td>
-    </tr>
-  </tbody>
-</table>
-```
-
-| Etiqueta | Papel |
-|---|---|
-| `table` | La tabla |
-| `caption` | Título de la tabla |
-| `tr` | Fila |
-| `th` | Celda de encabezado |
-| `td` | Celda de dato |
-| `thead` / `tbody` | Agrupan filas de cabecera y de cuerpo |
-
-`colspan` y `rowspan` unen celdas. No abuses: si la tabla se vuelve un puzzle, revisa los datos.
+A veces no quieres todos los párrafos, sino solo los que están dentro de algo. El **selector descendiente** (también llamado de limitación) escribe dos selectores separados por un espacio: el estilo se aplica al segundo solo si está dentro del primero, a cualquier profundidad.
 
 !!! predice "Predice"
-    Una fila con tres `td` y la siguiente con dos. ¿El navegador deja un hueco o rompe la tabla?
+    ```css
+    td p {
+        color: red;
+    }
+    ```
+    ```html
+    <p>Este texto sale normal</p>
+    <table>
+        <tr>
+            <td>Sale normal</td>
+            <td><p>Sale de color rojo</p></td>
+        </tr>
+        <tr>
+            <td>Sale normal</td>
+            <td><h1>Sale normal</h1></td>
+        </tr>
+    </table>
+    ```
+    ¿Qué texto sale rojo?
+
+<figure><img src="imagenes/UT2-resultado-descendiente.png" alt="Solo el párrafo que está dentro de una celda sale rojo"></figure>
+
+Se pueden encadenar más niveles y mezclar cualquier tipo de selector:
+
+```css
+/* Párrafos dentro de un article que, a su vez, está dentro de una section */
+section article p {
+    color: red;
+}
+
+/* Elementos con la clase rojo que están dentro de una section */
+section .rojo {
+    color: red;
+}
+
+/* Párrafos con la clase premio dentro del elemento con id astro */
+#astro p.premio {
+    color: orange;
+}
+```
+
+### Agrupación
+
+Si varias reglas tienen exactamente las mismas declaraciones, se juntan en una sola separando los selectores con comas.
+
+```css
+/* En vez de repetir lo mismo tres veces… */
+h1 { text-align: center; color: red; }
+h2 { text-align: center; color: red; }
+p  { text-align: center; color: red; }
+
+/* …se agrupa */
+h1, h2, p {
+    text-align: center;
+    color: red;
+}
+```
+
+!!! ojo "Ojo"
+    La coma y el espacio cambian el significado. `h1, p` son los `h1` **y** los `p`. `h1 p` son los `p` que están **dentro** de un `h1`.
 
 !!! comprueba "Comprueba"
-    1. ¿Usarías una tabla para el menú de la web? ¿Por qué?
-    2. ¿Qué diferencia hay entre `th` y `td`?
-    3. ¿Dónde va `caption`, dentro o fuera de `table`?
+    1. ¿Qué selector usarías para los `li` que están dentro de un elemento con la clase `lista`?
+    2. ¿Qué diferencia hay entre `.videojuego p` y `p.videojuego`?
+    3. Escribe una sola regla que ponga en gris los `h2` y los `h3`.
+
+## 1.6 Herencia
+
+Algunas propiedades pasan solas del elemento padre a sus hijos, nietos y demás descendientes. Si pones `color: blue` a un `div`, el texto de los párrafos que tiene dentro también sale azul, aunque no les hayas escrito ninguna regla.
+
+!!! definicion "Definición"
+    La **herencia** es el mecanismo por el que ciertos valores de propiedades CSS pasan automáticamente de un elemento a sus descendientes.
+
+!!! predice "Predice"
+    ```css
+    .contenedor {
+        color: blue;
+        font-size: 20px;
+    }
+
+    .texto {
+        color: red;
+    }
+    ```
+    ```html
+    <div class="contenedor">
+        <p class="texto">Hola, mundo</p>
+        <span>Yo no tengo clase</span>
+    </div>
+    ```
+    ¿De qué color y tamaño sale cada línea?
+
+<figure><img src="imagenes/UT2-resultado-herencia.png" alt="El párrafo sale rojo a 20 píxeles; el span sale azul a 20 píxeles"></figure>
+
+Las dos líneas heredan el tamaño de 20px del contenedor. El `span` hereda también el azul, pero el párrafo sale rojo: tiene una regla propia, `.texto`, y **una declaración aplicada directamente al elemento gana siempre a lo que le llegaría por herencia**.
+
+!!! ojo "Ojo"
+    No todas las propiedades se heredan. Las de texto sí (`color`, `font-size`, `font-family`…), pero las de tamaño y distribución no: `margin`, `padding`, `border`, `height`, `display`… Si se heredara el borde, cada párrafo de una caja con borde tendría también el suyo.
+
+## 1.7 La cascada y la especificidad
+
+En una hoja de estilos real es normal que varias reglas afecten al mismo elemento y digan cosas distintas. La **cascada** decide cuál gana.
+
+!!! definicion "Definición"
+    La **cascada** es el mecanismo que usa CSS para decidir qué declaración se aplica cuando varias reglas afectan a la misma propiedad de un mismo elemento. Mira, por este orden: qué declaraciones se aplican al elemento, la **especificidad** de sus selectores y el **orden de aparición**.
+
+Vamos a seguir los tres pasos con este ejemplo. ¿De qué color sale el párrafo?
+
+```html
+<div id="contenedor">
+    <p class="texto">Hola, mundo</p>
+</div>
+```
+
+```css
+p { color: blue; }
+.texto { color: red; }
+#contenedor p { color: green; }
+#contenedor { color: yellow; }
+h1 { color: orange; }
+```
+
+**Paso 1. ¿Qué declaraciones se aplican al párrafo?** El navegador busca todas las reglas cuyo selector coincide con el elemento:
+
+- `p` coincide: es un párrafo.
+- `.texto` coincide: tiene esa clase.
+- `#contenedor p` coincide: es un párrafo dentro de `#contenedor`.
+- `#contenedor` no selecciona el párrafo, sino el `div`. El párrafo solo recibiría el amarillo por herencia, y lo heredado es lo más débil de todo.
+- `h1` no coincide.
+
+Todavía no sabemos quién gana; solo que no será naranja.
+
+**Paso 2. La especificidad.** Entre las reglas que coinciden, gana la más específica, la que apunta al elemento con más precisión:
+
+- Lo heredado es lo menos específico.
+- Una clase gana a una etiqueta.
+- Un id gana a una clase.
+- Al combinar selectores (descendiente, etiqueta con clase), se suman: el selector se vuelve aún más específico.
+
+!!! definicion "Definición"
+    La **especificidad** es el peso de un selector. Se cuenta con tres números (ids, clases, etiquetas) y se comparan de izquierda a derecha: gana el que tiene más ids; si empatan, el que tiene más clases; si empatan, el que tiene más etiquetas.
+
+<figure><img src="imagenes/UT2-especificidad.png" alt="Etiqueta (0,0,1), clase (0,1,0), id (1,0,0) y el atributo style por encima"></figure>
+
+Calculamos los candidatos del ejemplo, de más a menos específico:
+
+| Selector | Ids | Clases | Etiquetas | Especificidad |
+|---|---|---|---|---|
+| `#contenedor p` | 1 | 0 | 1 | (1, 0, 1) **gana** |
+| `.texto` | 0 | 1 | 0 | (0, 1, 0) |
+| `p` | 0 | 0 | 1 | (0, 0, 1) |
+| `#contenedor` (heredado) | | | | lo más débil |
+
+<figure><img src="imagenes/UT2-resultado-cascada.png" alt="El párrafo sale verde"></figure>
+
+El párrafo sale verde.
+
+!!! ojo "Ojo"
+    Existe `!important`, que pone una declaración por encima de todo lo demás. Rompe la cascada y hace la hoja muy difícil de mantener: en este módulo no se usa.
+
+## 1.8 El orden de aparición
+
+Si dos reglas empatan en especificidad, gana **la que aparece después** en la hoja de estilos (o en la última hoja enlazada, si hay varias).
+
+Fíjate que en el ejemplo anterior `#contenedor` aparece después de `#contenedor p` y no gana: el orden solo decide cuando hay empate. Pero si añadimos al final una regla con el mismo selector:
+
+!!! predice "Predice"
+    ```css
+    p { color: blue; }
+    .texto { color: red; }
+    #contenedor p { color: green; }
+    #contenedor { color: yellow; }
+    h1 { color: orange; }
+    #contenedor p { color: yellow; }
+    ```
+    ¿Y ahora?
+
+<figure><img src="imagenes/UT2-resultado-orden.png" alt="El párrafo sale amarillo"></figure>
+
+Las dos reglas `#contenedor p` tienen la misma especificidad, (1, 0, 1), y la amarilla está después: gana por orden.
+
+| Paso | Pregunta | Quién gana |
+|---|---|---|
+| 1 | ¿Qué reglas seleccionan al elemento? | Lo que lo selecciona directamente gana a lo heredado |
+| 2 | ¿Cuál es más específica? | Más ids; si empatan, más clases; si empatan, más etiquetas |
+| 3 | ¿Y si empatan? | La que aparece después |
+
+!!! comprueba "Comprueba"
+    1. Calcula la especificidad de `article.videojuego h3` y de `#bg3 h3`. ¿Cuál gana?
+    2. Un párrafo dentro de un `div` azul tiene la regla `p { color: gray; }`. ¿De qué color sale y por qué?
+    3. Escribes `.premio { color: gold; }` y, más abajo, `.premio { color: orange; }`. ¿Qué color sale? ¿Y si cambias el orden?
 
 # Anexo A. Glosario
 
 | Término | Significado |
 |---|---|
-| DOCTYPE | Primera línea: declara HTML5 |
-| head | Metadatos: title, charset, enlaces a CSS |
-| body | Contenido visible |
-| Atributo | Par nombre="valor" en la apertura |
-| Ancla | Enlace a un `id` de la misma página |
-| alt | Texto alternativo de una imagen |
-| th | Celda de encabezado de tabla |
+| CSS | Lenguaje que controla el aspecto visual de un documento HTML. |
+| Regla | Un selector y un bloque de declaraciones entre llaves. |
+| Declaración | Una propiedad y su valor, `propiedad: valor;`. |
+| Selector | Patrón que indica a qué elementos se aplica una regla. |
+| Hoja externa | Archivo `.css` enlazado desde el `head` con `link`. |
+| Selector descendiente | Dos selectores separados por un espacio: el segundo, solo si está dentro del primero. |
+| Herencia | Paso automático de algunas propiedades del padre a sus descendientes. |
+| Cascada | Mecanismo que decide qué declaración se aplica cuando varias chocan. |
+| Especificidad | Peso de un selector, contado en ids, clases y etiquetas. |
 
-# Anexo B. Mapa
+# Anexo B. Mapa resumen
 
 ```text
-Documento
-  DOCTYPE, html lang, head (charset, title), body
-  Etiqueta = apertura + atributos + contenido + cierre (si lo hay)
-  Texto: h1-h6, p, ul/ol/li, div/nav/main
-  href (absoluto, relativo, #id) e img src/alt
-  table > tr > th|td
+Regla:      selector { propiedad: valor; propiedad: valor; }
+Dónde:      archivo .css + <link rel="stylesheet" href="...">   (lo normal)
+            <style> en el head  |  atributo style                (casi nunca)
+Selectores: p  .clase  p.clase  #id  section p  h1, h2
+Quién gana: 1. lo que selecciona el elemento > lo heredado
+            2. más específico: ids > clases > etiquetas
+            3. si empatan, el que aparece después
 ```
 
 # Anexo C. Autoevaluación
 
 ## Preguntas cortas
 
-1. Escribe el esqueleto mínimo de un HTML5.
-2. ¿Por qué el `title` no va en el `body`?
-3. Cita tres etiquetas vacías.
-4. ¿Cuándo una tabla es el marcado correcto?
+1. ¿Qué ventaja tiene separar el contenido de la presentación?
+2. Escribe la etiqueta que enlaza el archivo `css/estilos.css` y di dónde va.
+3. ¿Qué diferencia hay entre una clase y un id? ¿Cuál puede repetirse?
+4. ¿Por qué un `div` con borde no pone borde a los párrafos que tiene dentro?
 
 ## Tipo test
 
-1. `lang="es"` se pone en:
-    - a) `body`
-    - b) `html`
-    - c) `title`
+1. ¿Qué selector afecta solo a los párrafos con la clase `aviso`?
+    - a) `p .aviso`
+    - b) `p.aviso`
+    - c) `p, .aviso`
+    - d) `#aviso p`
+2. ¿Cuál es el selector más específico?
+    - a) `article p`
+    - b) `.videojuego p`
+    - c) `#astro p`
     - d) `p`
-2. Un enlace al pie de la misma página:
-    - a) `href="pie.html"`
-    - b) `href="#pie"`
-    - c) `src="#pie"`
-    - d) `href="/pie"`
-3. La celda de encabezado es:
-    - a) `td`
-    - b) `tr`
-    - c) `th`
-    - d) `head`
+3. Dos reglas con el mismo selector dan colores distintos al mismo elemento. ¿Cuál gana?
+    - a) La primera
+    - b) La que tenga más declaraciones
+    - c) La que aparece después
+    - d) Ninguna: sale negro
 
 ## Razona
 
-Sara maqueta toda la portada con una tabla de 3×2 (logo, menú, contenido…). ¿Qué le dices y qué etiquetas le propones en su lugar?
+1. Marta tiene esta hoja y no entiende por qué el título de Astro Bot no sale rojo. ¿Qué le explicas y cómo lo arreglarías sin usar `!important`?
+
+```css
+#ganadores h3 { color: purple; }
+.rojo { color: red; }   /* el h3 de Astro Bot tiene class="rojo" */
+```
