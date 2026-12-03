@@ -144,7 +144,7 @@ El archivo `.css` no necesita nada más que su extensión y las reglas: ni etiqu
 **Estilo en línea.** El atributo `style` en un elemento concreto: `<p style="color: red;">`. Solo afecta a ese elemento y hay que repetirlo en cada uno, así que casi nunca es buena idea.
 
 !!! ojo "Ojo"
-    Si la ruta del `href` está mal, la página se ve sin estilos y el navegador no muestra ningún error en pantalla. Abre F12, pestaña «Red» o «Consola», y busca un error 404 con el nombre de tu archivo.
+    Si enlazas la hoja y la página no cambia, lo más normal es que la ruta del `href` esté mal escrita. El navegador no avisa en pantalla: abre F12, pestaña «Red», y recarga la página. Si `estilos.css` sale en rojo con un error 404, revisa la ruta.
 
 ## 1.4 Selectores básicos
 
@@ -316,7 +316,16 @@ h1, h2, p {
 
 ## 1.6 Herencia
 
-Algunas propiedades pasan solas del elemento padre a sus hijos, nietos y demás descendientes. Si pones `color: blue` a un `div`, el texto de los párrafos que tiene dentro también sale azul, aunque no les hayas escrito ninguna regla.
+Las propiedades de texto pasan solas de un elemento a todo lo que lleva dentro: sus hijos, los hijos de sus hijos y así hasta el final. Funciona con cualquier elemento que contenga a otro, no solo con `div`: de `body` a `p`, de `ul` a `li`, de `p` a `strong`. Por eso la letra y el color de toda la página se ponen una sola vez, en `body`:
+
+```css
+body {
+    color: #333;
+    font-family: Arial;
+}
+```
+
+Todos los títulos, párrafos y listas de la página salen en gris y en Arial, aunque no les hayas escrito ninguna regla.
 
 !!! definicion "Definición"
     La **herencia** es el mecanismo por el que ciertos valores de propiedades CSS pasan automáticamente de un elemento a sus descendientes.
@@ -344,8 +353,27 @@ Algunas propiedades pasan solas del elemento padre a sus hijos, nietos y demás 
 
 Las dos líneas heredan el tamaño de 20px del contenedor. El `span` hereda también el azul, pero el párrafo sale rojo: tiene una regla propia, `.texto`, y **una declaración aplicada directamente al elemento gana siempre a lo que le llegaría por herencia**.
 
+### Qué se hereda y qué no
+
+No todas las propiedades se heredan. Para acordarte: lo que tiene que ver con el texto se hereda, y lo que tiene que ver con la caja, no.
+
+| Se heredan (texto) | No se heredan (caja) |
+|---|---|
+| `color` | `margin` |
+| `font-family`, `font-size`, `font-weight` | `padding` |
+| `line-height` | `border` |
+| `text-align` | `background` |
+| `list-style` | `width`, `height` |
+| | `display` |
+
+Tiene sentido: si se heredara el borde, cada párrafo de una caja con borde tendría también el suyo.
+
 !!! ojo "Ojo"
-    No todas las propiedades se heredan. Las de texto sí (`color`, `font-size`, `font-family`…), pero las de tamaño y distribución no: `margin`, `padding`, `border`, `height`, `display`… Si se heredara el borde, cada párrafo de una caja con borde tendría también el suyo.
+    El fondo parece que se hereda, pero no. Un elemento sin `background` es transparente y deja ver el fondo de su padre. Si le pones un fondo propio, tapa el del padre.
+
+Si necesitas que una propiedad que no se hereda pase al hijo, dale el valor `inherit`: con `border: inherit;` el hijo copia el borde del padre.
+
+En F12, en el panel de estilos del elemento, lo heredado sale en un bloque aparte con el título «Heredado de» y el elemento del que viene (por ejemplo, «Heredado de div.contenedor»). Así ves de dónde sale cada valor.
 
 ## 1.7 La cascada y la especificidad
 
