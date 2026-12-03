@@ -433,8 +433,44 @@ Calculamos los candidatos del ejemplo, de más a menos específico:
 
 El párrafo sale verde.
 
+### `!important`
+
+`!important` se escribe al final de una declaración, antes del punto y coma, y la pone por delante de todas las demás que den valor a esa propiedad. No importa la especificidad ni el orden, y gana incluso al estilo en línea.
+
+```css
+p { color: blue !important; }
+.texto { color: red; }
+#contenedor p { color: green; }
+```
+
+Con el mismo HTML de antes, el párrafo ahora sale **azul**. `p` solo vale (0, 0, 1) y `#contenedor p` vale (1, 0, 1), pero la declaración con `!important` pasa por delante.
+
+Tres detalles:
+
+- Afecta solo a esa declaración, no a toda la regla. En `p { color: blue !important; font-size: 20px; }`, el `font-size` sigue las normas de siempre.
+- Si dos declaraciones llevan `!important`, entre ellas se decide como siempre: primero la especificidad y, si empatan, el orden.
+- En F12, la declaración que pierde sale tachada, y así se ve que la ha pisado un `!important`.
+
+**Cuándo tiene sentido.** Solo cuando necesitas pisar un CSS que no puedes cambiar. El caso típico es un framework como Bootstrap: sus clases de utilidad (`bg-light`, `text-center`, `d-none`…) ya llevan `!important` para que hagan siempre lo que dicen.
+
+```css title="bootstrap.min.css (no la puedes tocar)"
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+```
+
+Si quieres que las cajas `bg-light` de la zona de ofertas salgan blancas, una regla normal no basta, aunque sea más específica: pierde contra el `!important` de Bootstrap. Necesitas otro `!important`, en tu hoja enlazada después de la de Bootstrap:
+
+```css title="css/estilos.css"
+.ofertas .bg-light {
+    background-color: white !important;
+}
+```
+
+Ahora las dos declaraciones llevan `!important` y vuelve a mandar la especificidad: (0, 2, 0) gana a (0, 1, 0). El otro caso típico es un plugin que mete un `style="…"` en línea desde JavaScript: ningún selector le gana, solo un `!important`.
+
 !!! ojo "Ojo"
-    Existe `!important`, que pone una declaración por encima de todo lo demás. Rompe la cascada y hace la hoja muy difícil de mantener: en este módulo no se usa.
+    En tu propia hoja, no lo uses. Si una regla tuya no se aplica, mira en F12 qué la pisa y arregla el selector. Un `!important` tapa el problema y la próxima vez que quieras cambiar ese valor necesitarás otro: la hoja acaba llena y nadie entiende qué gana.
 
 ## 1.8 El orden de aparición
 
@@ -490,6 +526,7 @@ Los párrafos salen rojos. Los dos selectores son `p`, con especificidad (0, 0, 
     2. Un párrafo dentro de un `div` azul tiene la regla `p { color: gray; }`. ¿De qué color sale y por qué?
     3. Escribes `.premio { color: gold; }` y, más abajo, `.premio { color: orange; }`. ¿Qué color sale? ¿Y si cambias el orden?
     4. En el `head` tienes primero un `<style>` con `h1 { color: green; }` y después el `<link>` a una hoja con `h1 { color: navy; }`. ¿De qué color sale el título? ¿Y si en el `<style>` pusieras `#portada h1 { color: green; }` (el `h1` está dentro de `#portada`)?
+    5. Usas una plantilla con Bootstrap y un párrafo de la ficha tiene la clase `text-danger`, que lo pinta de rojo. Quieres que salga negro, escribes `.ficha p { color: black; }` y sigue rojo. ¿Por qué? ¿Cómo lo arreglas si no puedes tocar el HTML? ¿Y si sí puedes?
 
 # Anexo A. Glosario
 
@@ -504,6 +541,7 @@ Los párrafos salen rojos. Los dos selectores son `p`, con especificidad (0, 0, 
 | Herencia | Paso automático de algunas propiedades del padre a sus descendientes. |
 | Cascada | Mecanismo que decide qué declaración se aplica cuando varias chocan. |
 | Especificidad | Peso de un selector, contado en ids, clases y etiquetas. |
+| `!important` | Marca que pone una declaración por delante de todas las demás. Solo para pisar CSS que no puedes cambiar. |
 
 # Anexo B. Mapa resumen
 
