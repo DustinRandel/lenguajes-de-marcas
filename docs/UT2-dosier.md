@@ -463,10 +463,33 @@ Las dos reglas `#contenedor p` tienen la misma especificidad, (1, 0, 1), y la am
 | 2 | ¿Cuál es más específica? | Más ids; si empatan, más clases; si empatan, más etiquetas |
 | 3 | ¿Y si empatan? | La que aparece después |
 
+### También entre hojas
+
+El navegador junta todas las reglas, vengan del archivo `.css` o de un `<style>` de la propia página, y las compara igual: un selector pesa lo mismo esté donde esté. El sitio donde está la regla solo importa cuando empatan, porque gana la que el navegador lee después.
+
+```css title="css/estilos.css"
+p { color: blue; }
+```
+
+```html title="index.html"
+<head>
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        p { color: red; }
+    </style>
+</head>
+```
+
+Los párrafos salen rojos. Los dos selectores son `p`, con especificidad (0, 0, 1), y el `<style>` va después del `<link>`. Si pones el `<style>` antes del `<link>`, salen azules.
+
+!!! ojo "Ojo"
+    El estilo en línea, el atributo `style="…"`, es otra cosa: no es un selector y gana a cualquier regla, esté en el archivo que esté. Solo pierde contra `!important`.
+
 !!! comprueba "Comprueba"
     1. Calcula la especificidad de `article.videojuego h3` y de `#bg3 h3`. ¿Cuál gana?
     2. Un párrafo dentro de un `div` azul tiene la regla `p { color: gray; }`. ¿De qué color sale y por qué?
     3. Escribes `.premio { color: gold; }` y, más abajo, `.premio { color: orange; }`. ¿Qué color sale? ¿Y si cambias el orden?
+    4. En el `head` tienes primero un `<style>` con `h1 { color: green; }` y después el `<link>` a una hoja con `h1 { color: navy; }`. ¿De qué color sale el título? ¿Y si en el `<style>` pusieras `#portada h1 { color: green; }` (el `h1` está dentro de `#portada`)?
 
 # Anexo A. Glosario
 
