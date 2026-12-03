@@ -451,23 +451,37 @@ Tres detalles:
 - Si dos declaraciones llevan `!important`, entre ellas se decide como siempre: primero la especificidad y, si empatan, el orden.
 - En F12, la declaración que pierde sale tachada, y así se ve que la ha pisado un `!important`.
 
-**Cuándo tiene sentido.** Solo cuando necesitas pisar un CSS que no puedes cambiar. El caso típico es un framework como Bootstrap: sus clases de utilidad (`bg-light`, `text-center`, `d-none`…) ya llevan `!important` para que hagan siempre lo que dicen.
+**Cuándo tiene sentido.** Solo cuando necesitas pisar un CSS que no puedes cambiar. El caso típico es un framework como Bootstrap: una hoja de estilos ya hecha que enlazas antes de la tuya. Sus clases de utilidad (`text-danger`, `text-center`, `bg-light`, `d-none`…) llevan `!important` para que hagan siempre lo que dicen.
+
+Tienes este HTML, con la clase `text-danger` de Bootstrap, que pinta el texto de rojo:
+
+```html title="index.html"
+<div class="ficha">
+  <p class="text-danger">¡Oferta!</p>
+</div>
+```
+
+Quieres que este párrafo salga negro y escribes una regla en tu hoja, enlazada después de la de Bootstrap:
 
 ```css title="bootstrap.min.css (no la puedes tocar)"
-.bg-light {
-    background-color: #f8f9fa !important;
-}
+.text-danger { color: #dc3545 !important; }
 ```
-
-Si quieres que las cajas `bg-light` de la zona de ofertas salgan blancas, una regla normal no basta, aunque sea más específica: pierde contra el `!important` de Bootstrap. Necesitas otro `!important`, en tu hoja enlazada después de la de Bootstrap:
 
 ```css title="css/estilos.css"
-.ofertas .bg-light {
-    background-color: white !important;
-}
+.ficha p { color: black; }
 ```
 
-Ahora las dos declaraciones llevan `!important` y vuelve a mandar la especificidad: (0, 2, 0) gana a (0, 1, 0). El otro caso típico es un plugin que mete un `style="…"` en línea desde JavaScript: ningún selector le gana, solo un `!important`.
+El texto sigue **rojo**. Tu regla es más específica, (0, 1, 1) contra (0, 1, 0), pero da igual: la de Bootstrap lleva `!important` y una declaración normal no le puede ganar. En F12 verás tu `color: black` tachado.
+
+Para ganarle, tu declaración también tiene que llevar `!important`:
+
+```css title="css/estilos.css"
+.ficha p { color: black !important; }
+```
+
+Ahora sale **negro**. Las dos declaraciones llevan `!important` y entre ellas vuelve a mandar la especificidad: `.ficha p` gana a `.text-danger`.
+
+El otro caso típico es un plugin que mete un `style="…"` en línea desde JavaScript: ningún selector le gana, solo un `!important`.
 
 !!! ojo "Ojo"
     En tu propia hoja, no lo uses. Si una regla tuya no se aplica, mira en F12 qué la pisa y arregla el selector. Un `!important` tapa el problema y la próxima vez que quieras cambiar ese valor necesitarás otro: la hoja acaba llena y nadie entiende qué gana.
@@ -526,7 +540,7 @@ Los párrafos salen rojos. Los dos selectores son `p`, con especificidad (0, 0, 
     2. Un párrafo dentro de un `div` azul tiene la regla `p { color: gray; }`. ¿De qué color sale y por qué?
     3. Escribes `.premio { color: gold; }` y, más abajo, `.premio { color: orange; }`. ¿Qué color sale? ¿Y si cambias el orden?
     4. En el `head` tienes primero un `<style>` con `h1 { color: green; }` y después el `<link>` a una hoja con `h1 { color: navy; }`. ¿De qué color sale el título? ¿Y si en el `<style>` pusieras `#portada h1 { color: green; }` (el `h1` está dentro de `#portada`)?
-    5. Usas una plantilla con Bootstrap y un párrafo de la ficha tiene la clase `text-danger`, que lo pinta de rojo. Quieres que salga negro, escribes `.ficha p { color: black; }` y sigue rojo. ¿Por qué? ¿Cómo lo arreglas si no puedes tocar el HTML? ¿Y si sí puedes?
+    5. Usas una plantilla con Bootstrap y un párrafo de la ficha tiene la clase `text-center`, que lo centra. Quieres que quede alineado a la izquierda, escribes `.ficha p { text-align: left; }` y sigue centrado. ¿Por qué? ¿Cómo lo arreglas si no puedes tocar el HTML? ¿Y si sí puedes?
 
 # Anexo A. Glosario
 
