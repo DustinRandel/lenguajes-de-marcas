@@ -1,0 +1,1989 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Apuntes del módulo 0373, 1.º DAW, DAM y ASIR">
+      
+      
+        <meta name="author" content="Dustin Randel de Lara García">
+      
+      
+        <link rel="canonical" href="https://dustinrandel.github.io/lenguajes-de-marcas/UT2-dosier.html">
+      
+      
+        <link rel="prev" href="UT1-dosier.html">
+      
+      
+        <link rel="next" href="UT3-dosier.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>CSS - Lenguajes de marcas y sistemas de gestión de información</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Carlito:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Carlito";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/extra.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" sizes="any" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ut2-css" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="index.html" title="Lenguajes de marcas y sistemas de gestión de información" class="md-header__button md-logo" aria-label="Lenguajes de marcas y sistemas de gestión de información" data-md-component="logo">
+      
+  <img src="assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lenguajes de marcas y sistemas de gestión de información
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CSS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/DustinRandel/lenguajes-de-marcas" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Lenguajes de marcas y sistemas de gestión de información" class="md-nav__button md-logo" aria-label="Lenguajes de marcas y sistemas de gestión de información" data-md-component="logo">
+      
+  <img src="assets/logo.png" alt="logo">
+
+    </a>
+    Lenguajes de marcas y sistemas de gestión de información
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/DustinRandel/lenguajes-de-marcas" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="UT1-dosier.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT1. HTML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2. CSS
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="UT2-dosier.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2. CSS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#como-usar-este-dosier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo usar este dosier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cómo usar este dosier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-vas-a-aprender" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué vas a aprender
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Índice
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bloque-1-introduccion-a-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque 1. Introducción a CSS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bloque 1. Introducción a CSS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-que-es-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Qué es CSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-anatomia-de-una-regla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Anatomía de una regla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-donde-se-escribe-el-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Dónde se escribe el CSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-selectores-basicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Selectores básicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 Selectores básicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selector-de-etiqueta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selector de etiqueta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selector-de-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selector de clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etiqueta-con-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Etiqueta con clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selector-de-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selector de id
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-selector-descendiente-y-agrupacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Selector descendiente y agrupación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5 Selector descendiente y agrupación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selector-descendiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selector descendiente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agrupacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agrupación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-herencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Herencia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Herencia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-se-hereda-y-que-no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué se hereda y qué no
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-la-cascada-y-la-especificidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 La cascada y la especificidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.7 La cascada y la especificidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        !important
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-el-orden-de-aparicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 El orden de aparición
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.8 El orden de aparición">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tambien-entre-hojas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        También entre hojas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anexo-a-glosario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anexo A. Glosario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anexo-b-mapa-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anexo B. Mapa resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anexo-c-autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anexo C. Autoevaluación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Anexo C. Autoevaluación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preguntas-cortas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preguntas cortas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#razona" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Razona
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="UT3-dosier.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT3. Layout responsive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="UT4-dosier.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT4. JavaScript en el navegador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="UT5-dosier.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT5. XML y JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#como-usar-este-dosier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo usar este dosier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cómo usar este dosier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-vas-a-aprender" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué vas a aprender
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Índice
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bloque-1-introduccion-a-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque 1. Introducción a CSS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bloque 1. Introducción a CSS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-que-es-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Qué es CSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-anatomia-de-una-regla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Anatomía de una regla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-donde-se-escribe-el-css" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Dónde se escribe el CSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-selectores-basicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Selectores básicos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 Selectores básicos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selector-de-etiqueta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selector de etiqueta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selector-de-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selector de clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etiqueta-con-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Etiqueta con clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selector-de-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selector de id
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-selector-descendiente-y-agrupacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Selector descendiente y agrupación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5 Selector descendiente y agrupación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selector-descendiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selector descendiente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agrupacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agrupación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-herencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Herencia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Herencia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-se-hereda-y-que-no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué se hereda y qué no
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-la-cascada-y-la-especificidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 La cascada y la especificidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.7 La cascada y la especificidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        !important
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-el-orden-de-aparicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 El orden de aparición
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.8 El orden de aparición">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tambien-entre-hojas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        También entre hojas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anexo-a-glosario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anexo A. Glosario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anexo-b-mapa-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anexo B. Mapa resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anexo-c-autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anexo C. Autoevaluación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Anexo C. Autoevaluación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preguntas-cortas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preguntas cortas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipo-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipo test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#razona" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Razona
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ut2-css">UT2. CSS<a class="headerlink" href="#ut2-css" title="Permanent link">&para;</a></h1>
+<h2 class="nobreak" id="como-usar-este-dosier">Cómo usar este dosier<a class="headerlink" href="#como-usar-este-dosier" title="Permanent link">&para;</a></h2>
+<p>En la UT1 escribiste documentos HTML: el navegador ya sabe qué es un título, qué es un párrafo y qué es una tabla. Ahora toca decidir <strong>cómo se ven</strong>. De eso se encarga CSS, y lo vas a usar en todo lo que queda de módulo.</p>
+<p>Este dosier crece bloque a bloque a medida que avanzamos en clase. Léelo con el editor y el navegador abiertos: copia cada ejemplo, cambia un valor y mira qué pasa. Con F12, en el panel «Estilos», ves qué reglas se aplican a cada elemento y cuáles quedan tachadas.</p>
+<p>A lo largo del texto encontrarás estas cajas:</p>
+<div class="admonition definicion">
+<p class="admonition-title">Definición</p>
+<p>Un término que tienes que saber explicar con tus propias palabras.</p>
+</div>
+<div class="admonition ejemplo">
+<p class="admonition-title">Ejemplo</p>
+<p>Un caso concreto con su código.</p>
+</div>
+<div class="admonition predice">
+<p class="admonition-title">Predice</p>
+<p>Un código para pensar cómo se verá antes de mirar el resultado.</p>
+</div>
+<div class="admonition ojo">
+<p class="admonition-title">Ojo</p>
+<p>Un error típico o una confusión frecuente.</p>
+</div>
+<div class="admonition comprueba">
+<p class="admonition-title">Comprueba</p>
+<p>Preguntas cortas al final de cada bloque. Si no sabes contestarlas sin mirar, vuelve a leer el bloque.</p>
+</div>
+<h3 id="que-vas-a-aprender">Qué vas a aprender<a class="headerlink" href="#que-vas-a-aprender" title="Permanent link">&para;</a></h3>
+<p>Al terminar este bloque deberías ser capaz de:</p>
+<ul>
+<li><strong>Explicar</strong> por qué se separa el contenido (HTML) de la presentación (CSS).</li>
+<li><strong>Escribir</strong> reglas CSS con su selector y sus declaraciones, y comentarlas.</li>
+<li><strong>Enlazar</strong> una hoja de estilos externa con <code>link</code> y saber cuándo usar las otras dos formas.</li>
+<li><strong>Elegir</strong> el selector justo: etiqueta, clase, id, descendiente o agrupación.</li>
+<li><strong>Predecir</strong> qué regla gana cuando varias afectan al mismo elemento: herencia, especificidad y orden.</li>
+</ul>
+<h3 id="indice">Índice<a class="headerlink" href="#indice" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Bloque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#bloque-1-introduccion-a-css">1</a></td>
+<td>Introducción a CSS</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Glosario</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Mapa resumen</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Autoevaluación</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bloque-1-introduccion-a-css">Bloque 1. Introducción a CSS<a class="headerlink" href="#bloque-1-introduccion-a-css" title="Permanent link">&para;</a></h2>
+<h3 id="11-que-es-css">1.1 Qué es CSS<a class="headerlink" href="#11-que-es-css" title="Permanent link">&para;</a></h3>
+<p>HTML dice <strong>qué es</strong> cada cosa: esto es un título, esto es una lista, esto es un enlace. No dice de qué color es el título ni a qué distancia está la lista. Eso lo dice otro lenguaje que va aparte: CSS.</p>
+<div class="admonition definicion">
+<p class="admonition-title">Definición</p>
+<p><strong>CSS</strong> (<em>Cascading Style Sheets</em>, hojas de estilo en cascada) es el lenguaje que controla el aspecto visual de un documento HTML mediante <strong>reglas</strong>. HTML pone el contenido y CSS, la presentación.</p>
+</div>
+<p>Separar las dos cosas tiene ventajas claras:</p>
+<ul>
+<li><strong>Un mismo contenido, varias presentaciones.</strong> Cambias la hoja de estilos y la página entera cambia de aspecto, sin tocar el HTML.</li>
+<li><strong>Un solo archivo para todo el sitio.</strong> Si cien páginas usan la misma hoja de estilos, cambiar el color de los títulos es cambiar una línea.</li>
+<li><strong>HTML más limpio.</strong> El documento solo tiene estructura y contenido, así que se lee y se mantiene mejor.</li>
+</ul>
+<figure><img src="imagenes/UT2-contenido-presentacion.png" alt="El mismo HTML con dos hojas de estilo distintas da dos páginas con aspecto distinto"></figure>
+
+<h3 id="12-anatomia-de-una-regla">1.2 Anatomía de una regla<a class="headerlink" href="#12-anatomia-de-una-regla" title="Permanent link">&para;</a></h3>
+<p>Una hoja de estilos es una lista de reglas. Cada regla tiene dos partes:</p>
+<ul>
+<li>El <strong>selector</strong>: a qué elementos del HTML se aplica.</li>
+<li>El <strong>bloque de declaraciones</strong>, entre llaves: una o más declaraciones separadas por punto y coma. Cada declaración es una <strong>propiedad</strong> y un <strong>valor</strong>, separados por dos puntos.</li>
+</ul>
+<figure><img src="imagenes/UT2-anatomia-regla.png" alt="Una regla CSS: el selector y, entre llaves, las declaraciones propiedad: valor"></figure>
+
+<div class="admonition definicion">
+<p class="admonition-title">Definición</p>
+<p>Una <strong>regla CSS</strong> es un selector seguido de un bloque de declaraciones <code>{ propiedad: valor; }</code>. El <strong>selector</strong> decide a qué elementos se aplica y las <strong>declaraciones</strong>, qué cambia y cómo.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">navy</span><span class="p">;</span><span class="w">        </span><span class="c">/* propiedad color, valor navy */</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}</span>
+</code></pre></div>
+<p>Los <strong>comentarios</strong> van entre <code>/*</code> y <code>*/</code> y pueden ocupar una línea o varias. El navegador los ignora: sirven para explicar el código o para desactivar una regla sin borrarla.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c">/* Títulos de la portada */</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">navy</span><span class="p">;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c">/*</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c">p {</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="c">    color: gray;</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c">}</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c">Esta regla está desactivada: el navegador no la lee.</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c">*/</span>
+</code></pre></div>
+<div class="admonition ojo">
+<p class="admonition-title">Ojo</p>
+<p>Si te olvidas un punto y coma, la declaración siguiente se rompe y el navegador la ignora sin avisar. Si algo no cambia, mira primero la puntuación.</p>
+</div>
+<h3 id="13-donde-se-escribe-el-css">1.3 Dónde se escribe el CSS<a class="headerlink" href="#13-donde-se-escribe-el-css" title="Permanent link">&para;</a></h3>
+<p>Hay tres sitios donde poner CSS. En un proyecto real casi siempre se usa el primero.</p>
+<figure><img src="imagenes/UT2-tres-formas.png" alt="Tres sitios donde escribir CSS: en el elemento, en el documento y en un archivo externo"></figure>
+
+<p><strong>Hoja de estilos externa.</strong> Las reglas van en un archivo <code>.css</code> aparte y cada página lo enlaza con la etiqueta <code>link</code>, dentro del <code>head</code>. Es lo ideal cuando el mismo estilo se usa en más de una página: cambias un solo archivo y cambia todo el sitio. Además, se pueden cargar hojas distintas según algunas condiciones (por ejemplo, desde JavaScript o desde el propio HTML).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"UTF-8"</span><span class="p">&gt;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Especial GOTY<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"css/estilos.css"</span><span class="p">&gt;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>La etiqueta <code>link</code> va siempre dentro del <code>head</code> y necesita dos atributos:</p>
+<ul>
+<li><code>rel="stylesheet"</code>: le dice al navegador que lo enlazado es una hoja de estilos.</li>
+<li><code>href</code>: la ruta del archivo. Las rutas relativas funcionan igual que en los enlaces y las imágenes de la UT1.</li>
+</ul>
+<p>El archivo <code>.css</code> no necesita nada más que su extensión y las reglas: ni etiquetas ni cabecera.</p>
+<p><strong>Hoja de estilos interna.</strong> Las reglas van dentro del propio HTML, en una etiqueta <code>style</code> dentro del <code>head</code>. Sirve para una sola página o para hacer pruebas rápidas.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="kc">black</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">        </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">maroon</span><span class="p">;</span><span class="w"> </span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><strong>Estilo en línea.</strong> El atributo <code>style</code> en un elemento concreto: <code>&lt;p style="color: red;"&gt;</code>. Solo afecta a ese elemento y hay que repetirlo en cada uno, así que casi nunca es buena idea.</p>
+<div class="admonition ojo">
+<p class="admonition-title">Ojo</p>
+<p>Si enlazas la hoja y la página no cambia, lo más normal es que la ruta del <code>href</code> esté mal escrita. El navegador no avisa en pantalla: abre F12, pestaña «Red», y recarga la página. Si <code>estilos.css</code> sale en rojo con un error 404, revisa la ruta.</p>
+</div>
+<h3 id="14-selectores-basicos">1.4 Selectores básicos<a class="headerlink" href="#14-selectores-basicos" title="Permanent link">&para;</a></h3>
+<p>Los selectores sirven para «encontrar» los elementos del HTML a los que se aplica una regla: por su etiqueta, su clase, su id, su posición dentro de otros elementos y más.</p>
+<div class="admonition definicion">
+<p class="admonition-title">Definición</p>
+<p>Un <strong>selector</strong> es el patrón que indica a qué elementos del documento se aplica una regla.</p>
+</div>
+<h4 id="selector-de-etiqueta">Selector de etiqueta<a class="headerlink" href="#selector-de-etiqueta" title="Permanent link">&para;</a></h4>
+<p>Se aplica a <strong>todos</strong> los elementos de esa etiqueta. Se escribe con el nombre de la etiqueta: <code>p</code>, <code>h1</code>, <code>li</code>…</p>
+<div class="admonition predice">
+<p class="admonition-title">Predice</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">p</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>¡Buenos días, patatas frías!<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Otro párrafo<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>Sección con texto<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+¿Qué líneas salen rojas y centradas?</p>
+</div>
+<figure><img src="imagenes/UT2-resultado-etiqueta.png" alt="Los dos párrafos salen rojos y centrados; el div no cambia"></figure>
+
+<p>Los dos párrafos cambian; el <code>div</code> no, porque no es un <code>p</code>.</p>
+<h4 id="selector-de-clase">Selector de clase<a class="headerlink" href="#selector-de-clase" title="Permanent link">&para;</a></h4>
+<p>Se aplica a los elementos que tienen ese valor en el atributo <code>class</code>. Se escribe con un punto delante: <code>.center</code>. Varios elementos pueden compartir la misma clase, aunque sean de etiquetas distintas.</p>
+<div class="admonition predice">
+<p class="admonition-title">Predice</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">.</span><span class="nc">center</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">&lt;</span><span class="nt">h1</span> <span class="na">class</span><span class="o">=</span><span class="s">"center"</span><span class="p">&gt;</span>Encabezado centrado<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"center"</span><span class="p">&gt;</span>Párrafo centrado.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Párrafo 2<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Párrafo 3<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre></div>
+¿Qué elementos cambian?</p>
+</div>
+<figure><img src="imagenes/UT2-resultado-clase.png" alt="El h1 y el primer párrafo, que tienen la clase center, salen rojos y centrados"></figure>
+
+<h4 id="etiqueta-con-clase">Etiqueta con clase<a class="headerlink" href="#etiqueta-con-clase" title="Permanent link">&para;</a></h4>
+<p>Se puede limitar una clase a un tipo de elemento escribiendo la etiqueta y la clase juntas, sin espacio: <code>p.center</code> solo afecta a los <code>p</code> que tienen la clase <code>center</code>. Con el mismo HTML de antes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">p</span><span class="p">.</span><span class="nc">center</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">}</span>
+</code></pre></div>
+<figure><img src="imagenes/UT2-resultado-etiqueta-clase.png" alt="Solo el párrafo con la clase center cambia; el h1 con la misma clase no"></figure>
+
+<p>El <code>h1</code> tiene la clase <code>center</code>, pero no es un <code>p</code>: no cambia.</p>
+<h4 id="selector-de-id">Selector de id<a class="headerlink" href="#selector-de-id" title="Permanent link">&para;</a></h4>
+<p>Se aplica al elemento que tiene ese valor en el atributo <code>id</code>. Se escribe con una almohadilla: <code>#para1</code>. Como un <code>id</code> no se puede repetir en la misma página, este selector se usa para un solo elemento.</p>
+<div class="admonition predice">
+<p class="admonition-title">Predice</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">#</span><span class="nn">para1</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"para1"</span><span class="p">&gt;</span>¡Buenos días, patatas frías!<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Otro párrafo<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"para2"</span><span class="p">&gt;</span>Otro párrafo más<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre></div>
+¿Cuántos párrafos cambian?</p>
+</div>
+<figure><img src="imagenes/UT2-resultado-id.png" alt="Solo el párrafo con id para1 sale rojo y centrado"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Se escribe</th>
+<th>Se aplica a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Etiqueta</td>
+<td><code>p</code></td>
+<td>Todos los <code>p</code></td>
+</tr>
+<tr>
+<td>Clase</td>
+<td><code>.center</code></td>
+<td>Todos los elementos con <code>class="center"</code></td>
+</tr>
+<tr>
+<td>Etiqueta con clase</td>
+<td><code>p.center</code></td>
+<td>Solo los <code>p</code> con <code>class="center"</code></td>
+</tr>
+<tr>
+<td>Id</td>
+<td><code>#para1</code></td>
+<td>El único elemento con <code>id="para1"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition ojo">
+<p class="admonition-title">Ojo</p>
+<p><code>p.center</code> (sin espacio) y <code>p .center</code> (con espacio) no son lo mismo. El primero es un <code>p</code> con clase <code>center</code>; el segundo, cualquier elemento con clase <code>center</code> que esté <strong>dentro</strong> de un <code>p</code>. Lo ves en el apartado siguiente.</p>
+</div>
+<h3 id="15-selector-descendiente-y-agrupacion">1.5 Selector descendiente y agrupación<a class="headerlink" href="#15-selector-descendiente-y-agrupacion" title="Permanent link">&para;</a></h3>
+<h4 id="selector-descendiente">Selector descendiente<a class="headerlink" href="#selector-descendiente" title="Permanent link">&para;</a></h4>
+<p>A veces no quieres todos los párrafos, sino solo los que están dentro de algo. El <strong>selector descendiente</strong> (también llamado de limitación) escribe dos selectores separados por un espacio: el estilo se aplica al segundo solo si está dentro del primero, a cualquier profundidad.</p>
+<div class="admonition predice">
+<p class="admonition-title">Predice</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">td</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Este texto sale normal<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>        <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Sale normal<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>        <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Sale de color rojo<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>Sale normal<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>        <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Sale normal<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+</code></pre></div>
+¿Qué texto sale rojo?</p>
+</div>
+<figure><img src="imagenes/UT2-resultado-descendiente.png" alt="Solo el párrafo que está dentro de una celda sale rojo"></figure>
+
+<p>Se pueden encadenar más niveles y mezclar cualquier tipo de selector:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c">/* Párrafos dentro de un article que, a su vez, está dentro de una section */</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nt">section</span><span class="w"> </span><span class="nt">article</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">}</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="c">/* Elementos con la clase rojo que están dentro de una section */</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="nt">section</span><span class="w"> </span><span class="p">.</span><span class="nc">rojo</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="p">}</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="c">/* Párrafos con la clase premio dentro del elemento con id astro */</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="p">#</span><span class="nn">astro</span><span class="w"> </span><span class="nt">p</span><span class="p">.</span><span class="nc">premio</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">orange</span><span class="p">;</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="p">}</span>
+</code></pre></div>
+<h4 id="agrupacion">Agrupación<a class="headerlink" href="#agrupacion" title="Permanent link">&para;</a></h4>
+<p>Si varias reglas tienen exactamente las mismas declaraciones, se juntan en una sola separando los selectores con comas.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c">/* En vez de repetir lo mismo tres veces… */</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nt">h1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nt">h2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nt">p</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="c">/* …se agrupa */</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="nt">h1</span><span class="o">,</span><span class="w"> </span><span class="nt">h2</span><span class="o">,</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="p">}</span>
+</code></pre></div>
+<div class="admonition ojo">
+<p class="admonition-title">Ojo</p>
+<p>La coma y el espacio cambian el significado. <code>h1, p</code> son los <code>h1</code> <strong>y</strong> los <code>p</code>. <code>h1 p</code> son los <code>p</code> que están <strong>dentro</strong> de un <code>h1</code>.</p>
+</div>
+<div class="admonition comprueba">
+<p class="admonition-title">Comprueba</p>
+<ol>
+<li>¿Qué selector usarías para los <code>li</code> que están dentro de un elemento con la clase <code>lista</code>?</li>
+<li>¿Qué diferencia hay entre <code>.videojuego p</code> y <code>p.videojuego</code>?</li>
+<li>Escribe una sola regla que ponga en gris los <code>h2</code> y los <code>h3</code>.</li>
+</ol>
+</div>
+<h3 id="16-herencia">1.6 Herencia<a class="headerlink" href="#16-herencia" title="Permanent link">&para;</a></h3>
+<p>Las propiedades de texto pasan solas de un elemento a todo lo que lleva dentro: sus hijos, los hijos de sus hijos y así hasta el final. Funciona con cualquier elemento que contenga a otro, no solo con <code>div</code>: de <code>body</code> a <code>p</code>, de <code>ul</code> a <code>li</code>, de <code>p</code> a <code>strong</code>. Por eso la letra y el color de toda la página se ponen una sola vez, en <code>body</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">body</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#333</span><span class="p">;</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">Arial</span><span class="p">;</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">}</span>
+</code></pre></div>
+<p>Todos los títulos, párrafos y listas de la página salen en gris y en Arial, aunque no les hayas escrito ninguna regla.</p>
+<div class="admonition definicion">
+<p class="admonition-title">Definición</p>
+<p>La <strong>herencia</strong> es el mecanismo por el que ciertos valores de propiedades CSS pasan automáticamente de un elemento a sus descendientes.</p>
+</div>
+<div class="admonition predice">
+<p class="admonition-title">Predice</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">.</span><span class="nc">contenedor</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">blue</span><span class="p">;</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">}</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="p">.</span><span class="nc">texto</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">    </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"contenedor"</span><span class="p">&gt;</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"texto"</span><span class="p">&gt;</span>Hola, mundo<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span>Yo no tengo clase<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+¿De qué color y tamaño sale cada línea?</p>
+</div>
+<figure><img src="imagenes/UT2-resultado-herencia.png" alt="El párrafo sale rojo a 20 píxeles; el span sale azul a 20 píxeles"></figure>
+
+<p>Las dos líneas heredan el tamaño de 20px del contenedor. El <code>span</code> hereda también el azul, pero el párrafo sale rojo: tiene una regla propia, <code>.texto</code>, y <strong>una declaración aplicada directamente al elemento gana siempre a lo que le llegaría por herencia</strong>.</p>
+<h4 id="que-se-hereda-y-que-no">Qué se hereda y qué no<a class="headerlink" href="#que-se-hereda-y-que-no" title="Permanent link">&para;</a></h4>
+<p>No todas las propiedades se heredan. Para acordarte: lo que tiene que ver con el texto se hereda, y lo que tiene que ver con la caja, no.</p>
+<table>
+<thead>
+<tr>
+<th>Se heredan (texto)</th>
+<th>No se heredan (caja)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>color</code></td>
+<td><code>margin</code></td>
+</tr>
+<tr>
+<td><code>font-family</code>, <code>font-size</code>, <code>font-weight</code></td>
+<td><code>padding</code></td>
+</tr>
+<tr>
+<td><code>line-height</code></td>
+<td><code>border</code></td>
+</tr>
+<tr>
+<td><code>text-align</code></td>
+<td><code>background</code></td>
+</tr>
+<tr>
+<td><code>list-style</code></td>
+<td><code>width</code>, <code>height</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>display</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tiene sentido: si se heredara el borde, cada párrafo de una caja con borde tendría también el suyo.</p>
+<div class="admonition ojo">
+<p class="admonition-title">Ojo</p>
+<p>El fondo parece que se hereda, pero no. Un elemento sin <code>background</code> es transparente y deja ver el fondo de su padre. Si le pones un fondo propio, tapa el del padre.</p>
+</div>
+<p>Si necesitas que una propiedad que no se hereda pase al hijo, dale el valor <code>inherit</code>: con <code>border: inherit;</code> el hijo copia el borde del padre.</p>
+<p>En F12, en el panel de estilos del elemento, lo heredado sale en un bloque aparte con el título «Heredado de» y el elemento del que viene (por ejemplo, «Heredado de div.contenedor»). Así ves de dónde sale cada valor.</p>
+<h3 id="17-la-cascada-y-la-especificidad">1.7 La cascada y la especificidad<a class="headerlink" href="#17-la-cascada-y-la-especificidad" title="Permanent link">&para;</a></h3>
+<p>En una hoja de estilos real es normal que varias reglas afecten al mismo elemento y digan cosas distintas. La <strong>cascada</strong> decide cuál gana.</p>
+<div class="admonition definicion">
+<p class="admonition-title">Definición</p>
+<p>La <strong>cascada</strong> es el mecanismo que usa CSS para decidir qué declaración se aplica cuando varias reglas afectan a la misma propiedad de un mismo elemento. Mira, por este orden: qué declaraciones se aplican al elemento, la <strong>especificidad</strong> de sus selectores y el <strong>orden de aparición</strong>.</p>
+</div>
+<p>Vamos a seguir los tres pasos con este ejemplo. ¿De qué color sale el párrafo?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"contenedor"</span><span class="p">&gt;</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"texto"</span><span class="p">&gt;</span>Hola, mundo<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">blue</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="p">.</span><span class="nc">texto</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">#</span><span class="nn">contenedor</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">green</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="p">#</span><span class="nn">contenedor</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">yellow</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="nt">h1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">orange</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><strong>Paso 1. ¿Qué declaraciones se aplican al párrafo?</strong> El navegador busca todas las reglas cuyo selector coincide con el elemento:</p>
+<ul>
+<li><code>p</code> coincide: es un párrafo.</li>
+<li><code>.texto</code> coincide: tiene esa clase.</li>
+<li><code>#contenedor p</code> coincide: es un párrafo dentro de <code>#contenedor</code>.</li>
+<li><code>#contenedor</code> no selecciona el párrafo, sino el <code>div</code>. El párrafo solo recibiría el amarillo por herencia, y lo heredado es lo más débil de todo.</li>
+<li><code>h1</code> no coincide.</li>
+</ul>
+<p>Todavía no sabemos quién gana; solo que no será naranja.</p>
+<p><strong>Paso 2. La especificidad.</strong> Entre las reglas que coinciden, gana la más específica, la que apunta al elemento con más precisión:</p>
+<ul>
+<li>Lo heredado es lo menos específico.</li>
+<li>Una clase gana a una etiqueta.</li>
+<li>Un id gana a una clase.</li>
+<li>Al combinar selectores (descendiente, etiqueta con clase), se suman: el selector se vuelve aún más específico.</li>
+</ul>
+<div class="admonition definicion">
+<p class="admonition-title">Definición</p>
+<p>La <strong>especificidad</strong> es el peso de un selector. Se cuenta con tres números (ids, clases, etiquetas) y se comparan de izquierda a derecha: gana el que tiene más ids; si empatan, el que tiene más clases; si empatan, el que tiene más etiquetas.</p>
+</div>
+<figure><img src="imagenes/UT2-especificidad.png" alt="Etiqueta (0,0,1), clase (0,1,0), id (1,0,0) y el atributo style por encima"></figure>
+
+<p>Calculamos los candidatos del ejemplo, de más a menos específico:</p>
+<table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Ids</th>
+<th>Clases</th>
+<th>Etiquetas</th>
+<th>Especificidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#contenedor p</code></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>(1, 0, 1) <strong>gana</strong></td>
+</tr>
+<tr>
+<td><code>.texto</code></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>(0, 1, 0)</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>(0, 0, 1)</td>
+</tr>
+<tr>
+<td><code>#contenedor</code> (heredado)</td>
+<td></td>
+<td></td>
+<td></td>
+<td>lo más débil</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="imagenes/UT2-resultado-cascada.png" alt="El párrafo sale verde"></figure>
+
+<p>El párrafo sale verde.</p>
+<h4 id="important"><code>!important</code><a class="headerlink" href="#important" title="Permanent link">&para;</a></h4>
+<p><code>!important</code> se escribe al final de una declaración, antes del punto y coma, y la pone por delante de todas las demás que den valor a esa propiedad. No importa la especificidad ni el orden, y gana incluso al estilo en línea.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">blue</span><span class="w"> </span><span class="cp">!important</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="p">.</span><span class="nc">texto</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">#</span><span class="nn">contenedor</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">green</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>Con el mismo HTML de antes, el párrafo ahora sale <strong>azul</strong>. <code>p</code> solo vale (0, 0, 1) y <code>#contenedor p</code> vale (1, 0, 1), pero la declaración con <code>!important</code> pasa por delante.</p>
+<p>Tres detalles:</p>
+<ul>
+<li>Afecta solo a esa declaración, no a toda la regla. En <code>p { color: blue !important; font-size: 20px; }</code>, el <code>font-size</code> sigue las normas de siempre.</li>
+<li>Si dos declaraciones llevan <code>!important</code>, entre ellas se decide como siempre: primero la especificidad y, si empatan, el orden.</li>
+<li>En F12, la declaración que pierde sale tachada, y así se ve que la ha pisado un <code>!important</code>.</li>
+</ul>
+<p><strong>Cuándo tiene sentido.</strong> Solo cuando necesitas pisar un CSS que no puedes cambiar. El caso típico es un framework como Bootstrap: una hoja de estilos ya hecha que enlazas antes de la tuya. Sus clases de utilidad (<code>text-danger</code>, <code>text-center</code>, <code>bg-light</code>, <code>d-none</code>…) llevan <code>!important</code> para que hagan siempre lo que dicen.</p>
+<p>Tienes este HTML, con la clase <code>text-danger</code> de Bootstrap, que pinta el texto de rojo:</p>
+<div class="highlight"><span class="filename">index.html</span><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"ficha"</span><span class="p">&gt;</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"text-danger"</span><span class="p">&gt;</span>¡Oferta!<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Quieres que este párrafo salga negro y escribes una regla en tu hoja, enlazada después de la de Bootstrap:</p>
+<div class="highlight"><span class="filename">bootstrap.min.css (no la puedes tocar)</span><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="p">.</span><span class="nc">text-danger</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#dc3545</span><span class="w"> </span><span class="cp">!important</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">css/estilos.css</span><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="p">.</span><span class="nc">ficha</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">black</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>El texto sigue <strong>rojo</strong>. Tu regla es más específica, (0, 1, 1) contra (0, 1, 0), pero da igual: la de Bootstrap lleva <code>!important</code> y una declaración normal no le puede ganar. En F12 verás tu <code>color: black</code> tachado.</p>
+<p>Para ganarle, tu declaración también tiene que llevar <code>!important</code>:</p>
+<div class="highlight"><span class="filename">css/estilos.css</span><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="p">.</span><span class="nc">ficha</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">black</span><span class="w"> </span><span class="cp">!important</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>Ahora sale <strong>negro</strong>. Las dos declaraciones llevan <code>!important</code> y entre ellas vuelve a mandar la especificidad: <code>.ficha p</code> gana a <code>.text-danger</code>.</p>
+<p>El otro caso típico es un plugin que mete un <code>style="…"</code> en línea desde JavaScript: ningún selector le gana, solo un <code>!important</code>.</p>
+<div class="admonition ojo">
+<p class="admonition-title">Ojo</p>
+<p>En tu propia hoja, no lo uses. Si una regla tuya no se aplica, mira en F12 qué la pisa y arregla el selector. Un <code>!important</code> tapa el problema y la próxima vez que quieras cambiar ese valor necesitarás otro: la hoja acaba llena y nadie entiende qué gana.</p>
+</div>
+<h3 id="18-el-orden-de-aparicion">1.8 El orden de aparición<a class="headerlink" href="#18-el-orden-de-aparicion" title="Permanent link">&para;</a></h3>
+<p>Si dos reglas empatan en especificidad, gana <strong>la que aparece después</strong> en la hoja de estilos (o en la última hoja enlazada, si hay varias).</p>
+<p>Fíjate que en el ejemplo anterior <code>#contenedor</code> aparece después de <code>#contenedor p</code> y no gana: el orden solo decide cuando hay empate. Pero si añadimos al final una regla con el mismo selector:</p>
+<div class="admonition predice">
+<p class="admonition-title">Predice</p>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">blue</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="p">.</span><span class="nc">texto</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">#</span><span class="nn">contenedor</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">green</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="p">#</span><span class="nn">contenedor</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">yellow</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="nt">h1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">orange</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="p">#</span><span class="nn">contenedor</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">yellow</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+¿Y ahora?</p>
+</div>
+<figure><img src="imagenes/UT2-resultado-orden.png" alt="El párrafo sale amarillo"></figure>
+
+<p>Las dos reglas <code>#contenedor p</code> tienen la misma especificidad, (1, 0, 1), y la amarilla está después: gana por orden.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Pregunta</th>
+<th>Quién gana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>¿Qué reglas seleccionan al elemento?</td>
+<td>Lo que lo selecciona directamente gana a lo heredado</td>
+</tr>
+<tr>
+<td>2</td>
+<td>¿Cuál es más específica?</td>
+<td>Más ids; si empatan, más clases; si empatan, más etiquetas</td>
+</tr>
+<tr>
+<td>3</td>
+<td>¿Y si empatan?</td>
+<td>La que aparece después</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tambien-entre-hojas">También entre hojas<a class="headerlink" href="#tambien-entre-hojas" title="Permanent link">&para;</a></h4>
+<p>El navegador junta todas las reglas, vengan del archivo <code>.css</code> o de un <code>&lt;style&gt;</code> de la propia página, y las compara igual: un selector pesa lo mismo esté donde esté. El sitio donde está la regla solo importa cuando empatan, porque gana la que el navegador lee después.</p>
+<div class="highlight"><span class="filename">css/estilos.css</span><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">blue</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">index.html</span><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"css/estilos.css"</span><span class="p">&gt;</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>    <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">        </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">    </span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Los párrafos salen rojos. Los dos selectores son <code>p</code>, con especificidad (0, 0, 1), y el <code>&lt;style&gt;</code> va después del <code>&lt;link&gt;</code>. Si pones el <code>&lt;style&gt;</code> antes del <code>&lt;link&gt;</code>, salen azules.</p>
+<div class="admonition ojo">
+<p class="admonition-title">Ojo</p>
+<p>El estilo en línea, el atributo <code>style="…"</code>, es otra cosa: no es un selector y gana a cualquier regla, esté en el archivo que esté. Solo pierde contra <code>!important</code>.</p>
+</div>
+<div class="admonition comprueba">
+<p class="admonition-title">Comprueba</p>
+<ol>
+<li>Calcula la especificidad de <code>article.videojuego h3</code> y de <code>#bg3 h3</code>. ¿Cuál gana?</li>
+<li>Un párrafo dentro de un <code>div</code> azul tiene la regla <code>p { color: gray; }</code>. ¿De qué color sale y por qué?</li>
+<li>Escribes <code>.premio { color: gold; }</code> y, más abajo, <code>.premio { color: orange; }</code>. ¿Qué color sale? ¿Y si cambias el orden?</li>
+<li>En el <code>head</code> tienes primero un <code>&lt;style&gt;</code> con <code>h1 { color: green; }</code> y después el <code>&lt;link&gt;</code> a una hoja con <code>h1 { color: navy; }</code>. ¿De qué color sale el título? ¿Y si en el <code>&lt;style&gt;</code> pusieras <code>#portada h1 { color: green; }</code> (el <code>h1</code> está dentro de <code>#portada</code>)?</li>
+<li>Usas una plantilla con Bootstrap y un párrafo de la ficha tiene la clase <code>text-center</code>, que lo centra. Quieres que quede alineado a la izquierda, escribes <code>.ficha p { text-align: left; }</code> y sigue centrado. ¿Por qué? ¿Cómo lo arreglas si no puedes tocar el HTML? ¿Y si sí puedes?</li>
+</ol>
+</div>
+<h2 id="anexo-a-glosario">Anexo A. Glosario<a class="headerlink" href="#anexo-a-glosario" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSS</td>
+<td>Lenguaje que controla el aspecto visual de un documento HTML.</td>
+</tr>
+<tr>
+<td>Regla</td>
+<td>Un selector y un bloque de declaraciones entre llaves.</td>
+</tr>
+<tr>
+<td>Declaración</td>
+<td>Una propiedad y su valor, <code>propiedad: valor;</code>.</td>
+</tr>
+<tr>
+<td>Selector</td>
+<td>Patrón que indica a qué elementos se aplica una regla.</td>
+</tr>
+<tr>
+<td>Hoja externa</td>
+<td>Archivo <code>.css</code> enlazado desde el <code>head</code> con <code>link</code>.</td>
+</tr>
+<tr>
+<td>Selector descendiente</td>
+<td>Dos selectores separados por un espacio: el segundo, solo si está dentro del primero.</td>
+</tr>
+<tr>
+<td>Herencia</td>
+<td>Paso automático de algunas propiedades del padre a sus descendientes.</td>
+</tr>
+<tr>
+<td>Cascada</td>
+<td>Mecanismo que decide qué declaración se aplica cuando varias chocan.</td>
+</tr>
+<tr>
+<td>Especificidad</td>
+<td>Peso de un selector, contado en ids, clases y etiquetas.</td>
+</tr>
+<tr>
+<td><code>!important</code></td>
+<td>Marca que pone una declaración por delante de todas las demás. Solo para pisar CSS que no puedes cambiar.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="anexo-b-mapa-resumen">Anexo B. Mapa resumen<a class="headerlink" href="#anexo-b-mapa-resumen" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>Regla:      selector { propiedad: valor; propiedad: valor; }
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>Dónde:      archivo .css + &lt;link rel="stylesheet" href="..."&gt;   (lo normal)
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>            &lt;style&gt; en el head  |  atributo style                (casi nunca)
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>Selectores: p  .clase  p.clase  #id  section p  h1, h2
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>Quién gana: 1. lo que selecciona el elemento &gt; lo heredado
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>            2. más específico: ids &gt; clases &gt; etiquetas
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>            3. si empatan, el que aparece después
+</code></pre></div>
+<h2 id="anexo-c-autoevaluacion">Anexo C. Autoevaluación<a class="headerlink" href="#anexo-c-autoevaluacion" title="Permanent link">&para;</a></h2>
+<h3 id="preguntas-cortas">Preguntas cortas<a class="headerlink" href="#preguntas-cortas" title="Permanent link">&para;</a></h3>
+<ol>
+<li>¿Qué ventaja tiene separar el contenido de la presentación?</li>
+<li>Escribe la etiqueta que enlaza el archivo <code>css/estilos.css</code> y di dónde va.</li>
+<li>¿Qué diferencia hay entre una clase y un id? ¿Cuál puede repetirse?</li>
+<li>¿Por qué un <code>div</code> con borde no pone borde a los párrafos que tiene dentro?</li>
+</ol>
+<h3 id="tipo-test">Tipo test<a class="headerlink" href="#tipo-test" title="Permanent link">&para;</a></h3>
+<ol>
+<li>¿Qué selector afecta solo a los párrafos con la clase <code>aviso</code>?<ul>
+<li>a) <code>p .aviso</code></li>
+<li>b) <code>p.aviso</code></li>
+<li>c) <code>p, .aviso</code></li>
+<li>d) <code>#aviso p</code></li>
+</ul>
+</li>
+<li>¿Cuál es el selector más específico?<ul>
+<li>a) <code>article p</code></li>
+<li>b) <code>.videojuego p</code></li>
+<li>c) <code>#astro p</code></li>
+<li>d) <code>p</code></li>
+</ul>
+</li>
+<li>Dos reglas con el mismo selector dan colores distintos al mismo elemento. ¿Cuál gana?<ul>
+<li>a) La primera</li>
+<li>b) La que tenga más declaraciones</li>
+<li>c) La que aparece después</li>
+<li>d) Ninguna: sale negro</li>
+</ul>
+</li>
+</ol>
+<h3 id="razona">Razona<a class="headerlink" href="#razona" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Marta tiene esta hoja y no entiende por qué el título de Astro Bot no sale rojo. ¿Qué le explicas y cómo lo arreglarías sin usar <code>!important</code>?</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="p">#</span><span class="nn">ganadores</span><span class="w"> </span><span class="nt">h3</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">purple</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="p">.</span><span class="nc">rojo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c">/* el h3 de Astro Bot tiene class="rojo" */</span>
+</code></pre></div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="UT1-dosier.html" class="md-footer__link md-footer__link--prev" aria-label="Anterior: UT1. HTML">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                UT1. HTML
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="UT3-dosier.html" class="md-footer__link md-footer__link--next" aria-label="Siguiente: UT3. Layout responsive">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                UT3. Layout responsive
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Dustin Randel de Lara García, Sant Josep Obrer. Material docente del módulo 0373.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
